@@ -16,6 +16,8 @@ const securityHeaders = [
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Shared hosting reports many CPUs but little RAM: cap build workers.
+  experimental: { cpus: Number(process.env.BUILD_CPUS || 2), workerThreads: false },
   ...(isExport
     ? { output: "export", trailingSlash: true, images: { unoptimized: true } }
     : {
