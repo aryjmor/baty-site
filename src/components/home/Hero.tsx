@@ -10,7 +10,7 @@ import { HeroVideo, HERO_POSTER } from "./HeroVideo";
 export function Hero() {
   return (
     <section className="hero2 dark" data-hero="" data-chapter="00 / 10 · Arrivée" data-tone="dark" aria-labelledby="hero-title">
-      <div className="hero2-media" aria-hidden="true">
+      <div className="hero2-media">
         <div className="hero2-frame">
           {/* eslint-disable-next-line @next/next/no-img-element -- poster doubles as LCP image, same file as the video poster */}
           <img src={HERO_POSTER} alt="" className="hero2-poster" fetchPriority="high" />

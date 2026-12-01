@@ -417,10 +417,10 @@ pre.summary { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0
 .hero2-frame { position: absolute; inset: 0; animation: frameOpen 1.8s var(--ease-in-out) 0.05s both; }
 .hero2-frame img { object-fit: cover; object-position: 60% 50%; animation: settle 3s var(--ease) 0.05s both; }
 /* Veil only where text sits: a soft top band for the header, a lower-left pool for the copy. */
-.hero2-veil { position: absolute; inset: 0; background:
+.hero2-veil { pointer-events: none; position: absolute; inset: 0; background:
   linear-gradient(in oklch to bottom, oklch(0.18 0.01 150 / 0.42), oklch(0.18 0.01 150 / 0) 22%),
   radial-gradient(120% 85% at 0% 100%, oklch(0.16 0.01 150 / 0.78), oklch(0.16 0.01 150 / 0.45) 38%, oklch(0.16 0.01 150 / 0) 68%); }
-.hero2-inner { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.75rem, 3vw, 2.5rem); padding-top: calc(var(--header-h) + 2rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.hero2-inner { pointer-events: none; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.75rem, 3vw, 2.5rem); padding-top: calc(var(--header-h) + 2rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .hero2-title { font-size: clamp(2.6rem, 0.6rem + 5.6vw, 8.25rem); line-height: 0.92; letter-spacing: -0.05em; font-weight: 500; text-wrap: balance; text-shadow: 0 1px 30px oklch(0.15 0.01 150 / 0.25); }
 .hero2-title .hl { display: block; overflow: hidden; padding-bottom: 0.22em; margin-bottom: -0.22em; }
 .hero2-title .hl > span { display: inline-block; animation: rise 1.25s var(--ease) both; animation-delay: var(--d); }
@@ -729,7 +729,7 @@ pre.summary { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0
 .hero2-poster { animation: settle 3s var(--ease) 0.05s both; }
 .hero2-video { opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero2-video[data-on="true"] { opacity: 1; }
-.hero2-pause { position: absolute; right: calc(var(--gutter) + 16rem); bottom: 0.65rem; z-index: 2; padding: 0.35rem 0.6rem; border: 1px solid color-mix(in oklch, var(--paper) 35%, transparent); color: color-mix(in oklch, var(--paper) 80%, transparent); font-size: 0.75rem; background: oklch(0.16 0.01 150 / 0.25); transition: border-color 0.3s, color 0.3s; }
+.hero2-pause { position: absolute; right: var(--gutter); bottom: 0.65rem; z-index: 2; padding: 0.35rem 0.6rem; border: 1px solid color-mix(in oklch, var(--paper) 35%, transparent); color: color-mix(in oklch, var(--paper) 80%, transparent); font-size: 0.75rem; background: oklch(0.16 0.01 150 / 0.25); transition: border-color 0.3s, color 0.3s; }
 .hero2-pause:hover { color: var(--paper); border-color: var(--paper); }
 @media (max-width: 600px) { .hero2-pause { bottom: auto; top: calc(var(--header-h) + 0.75rem); } }
 
@@ -767,3 +767,6 @@ a.offer-row:hover .offer-arrow { transform: translateX(0.4rem); }
 .member-role { color: var(--forest); }
 @media (min-width: 1100px) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .an-confirm { animation: fadeUp 0.5s var(--ease) both; }
+
+/* The text layer sits above the media layer: let clicks fall through to the pause control. */
+.hero2-inner a, .hero2-inner button, .hero2-inner p, .hero2-inner h1 { pointer-events: auto; }
