@@ -24,11 +24,44 @@ function wwwRedirect(req: NextRequest) {
   if (!host.startsWith("www.")) return null;
   return NextResponse.redirect(`https://${host.slice(4)}${req.nextUrl.pathname}${req.nextUrl.search}`, 308);
 }
+/**
+ * Legacy www.baty.ch (WordPress, interior-design studio — unrelated business, Sept 2026 export:
+ * 9 indexed pages). Equivalent intent → 308 to the new page; no equivalent → 410 Gone, so
+ * Google drops them quickly instead of treating home redirects as soft 404s.
+ */
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/contacter-architecte-dinterieur-geneve": "/fr/contact",
+  "/contact": "/fr/contact",
+  "/sitemap_index.xml": "/sitemap.xml",
+  "/wp-sitemap.xml": "/sitemap.xml",
+  "/page-sitemap.xml": "/sitemap.xml",
+  "/post-sitemap.xml": "/sitemap.xml",
+};
+const LEGACY_GONE = new Set([
+  "/amenagement-commercial-a-geneve", "/amenagement-exterieur-geneve", "/amenagement-bureaux-geneve",
+  "/architecte-interieur-pour-hotel", "/architecte-interieur-geneve", "/architecte-interieur-lausanne",
+  "/amenagement-restaurant-geneve", "/architecte-interieur-restaurant", "/blog", "/feed", "/comments/feed",
+]);
+function legacy(req: NextRequest) {
+  const raw = req.nextUrl.pathname;
+  const path = raw.length > 1 ? raw.replace(/\/+$/, "") : raw;
+  const to = LEGACY_REDIRECTS[path];
+  if (to) return NextResponse.redirect(`https://baty.ch${to}`, 308);
+  if (LEGACY_GONE.has(path) || /^\/(wp-|xmlrpc\.php|category\/|tag\/|author\/)/.test(path)) {
+    return new NextResponse(
+      '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page retirée — BATY</title><body style="font-family:system-ui;padding:3rem;max-width:40rem;line-height:1.5"><h1>Cette page n\'existe plus.</h1><p>BATY est désormais un conseil immobilier indépendant côté acquéreur à Genève.</p><p><a href="https://baty.ch/fr">Découvrir BATY →</a></p></body></html>',
+      { status: 410, headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex" } },
+    );
+  }
+  return null;
+}
 const isBackOffice = (path: string) => path === "/admin" || path.startsWith("/admin/") || path.startsWith("/api/admin/");
 
 export async function proxy(req: NextRequest) {
   const redirect = wwwRedirect(req);
   if (redirect) return redirect;
+  const old = legacy(req);
+  if (old) return old;
   if (!isBackOffice(req.nextUrl.pathname)) return NextResponse.next();
   const users = (process.env.ADMIN_USERS ?? "").split(",").map((u) => u.trim()).filter(Boolean).map((u) => { const [email, hash, role] = u.split(":"); return { email, hash, role }; });
   if (!users.length) return new NextResponse("Back-office non configuré (ADMIN_USERS).", { status: 503 });
