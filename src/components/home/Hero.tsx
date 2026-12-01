@@ -33,8 +33,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <p className="hero2-credit mono" aria-hidden="true">Lavaux · Genève</p>
     </section>
   );
 }
