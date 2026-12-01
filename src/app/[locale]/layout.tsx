@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "BATY — L'immobilier, à la mesure de votre vie", template: "%s · BATY" },
   applicationName: "BATY",
+  // Google Search Console ownership (HTML-tag method, URL-prefix property https://baty.ch).
+  verification: { google: "T4ZJPtL1APiXtqWASFvWiia7-e9cVvFzMOwqO9-HqYE" },
   formatDetection: { telephone: false },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "48x48" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
