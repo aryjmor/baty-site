@@ -56,13 +56,13 @@ export default function Page() {
   const hero = large("interiorWide");
   return (
     <>
-      <section className="adv-hero dark" data-hero="" data-chapter="Advisory" data-tone="dark" aria-labelledby="adv-title">
-        <div className="adv-hero-bg" aria-hidden="true"><Image src={hero.src} alt="" fill priority sizes="100vw" quality={85} /></div>
-        <div className="wrap adv-hero-inner">
-          <nav aria-label="Fil d'Ariane" className="mono adv-crumbs"><Link href={href("home")}>BATY</Link> / <span>Advisory</span></nav>
+      <section className="cx-hero dark" data-hero="" data-chapter="Advisory" data-tone="dark" aria-labelledby="cx-title">
+        <div className="cx-hero-bg" aria-hidden="true"><Image src={hero.src} alt="" fill priority sizes="100vw" quality={85} /></div>
+        <div className="wrap cx-hero-inner">
+          <nav aria-label="Fil d'Ariane" className="mono cx-crumbs"><Link href={href("home")}>BATY</Link> / <span>Advisory</span></nav>
           <p className="chapter"><b>BATY</b><span className="ch-dot">·</span>Advisory · conseil côté acquéreur</p>
-          <h1 id="adv-title" className="adv-title">Trouver le bon lieu. <span className="accent">Puis l&apos;acheter dans de bonnes conditions.</span></h1>
-          <div className="adv-hero-foot">
+          <h1 id="cx-title" className="cx-title">Trouver le bon lieu. <span className="accent">Puis l&apos;acheter dans de bonnes conditions.</span></h1>
+          <div className="cx-hero-foot">
             <p className="lead">BATY Advisory vous accompagne dans la recherche et l&apos;achat de votre résidence à Genève et en Suisse romande, en partant de la vie que vous souhaitez mener.</p>
             <div className="row">
               <Link href="#premier-entretien" className="btn">Parler à BATY <span className="arrow">→</span></Link>
@@ -72,13 +72,13 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section env-paper" aria-labelledby="adv-who">
+      <section className="section env-paper" aria-labelledby="cx-who">
         <div className="wrap">
           <p className="chapter" data-reveal=""><b>01</b><span className="ch-of">/ 06</span><span className="ch-dot">·</span>Pour qui</p>
-          <h2 id="adv-who" className="h2 adv-h" data-reveal="">Pour celles et ceux qui achètent <span className="accent">un lieu de vie,</span> pas seulement des mètres carrés.</h2>
-          <div className="adv-who">
+          <h2 id="cx-who" className="h2 cx-h" data-reveal="">Pour celles et ceux qui achètent <span className="accent">un lieu de vie,</span> pas seulement des mètres carrés.</h2>
+          <div className="cx-who">
             {WHO.map((w, i) => (
-              <div key={w.t} className="adv-who-i" data-reveal="" style={{ ["--d" as string]: `${i * 0.07}s` }}>
+              <div key={w.t} className="cx-who-i" data-reveal="" style={{ ["--d" as string]: `${i * 0.07}s` }}>
                 <p className="mono muted">0{i + 1}</p>
                 <h3 className="h3">{w.t}</h3>
                 <p className="muted">{w.d}</p>
@@ -88,14 +88,14 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section env-limestone" aria-labelledby="adv-why">
+      <section className="section env-limestone" aria-labelledby="cx-why">
         <div className="wrap">
           <p className="chapter" data-reveal=""><b>02</b><span className="ch-of">/ 06</span><span className="ch-dot">·</span>Ce qui change</p>
-          <h2 id="adv-why" className="h2 adv-h" data-reveal="">Une recherche qui commence <span className="accent">par votre quotidien.</span></h2>
-          <div className="adv-cmp" role="table" aria-label="Recherche traditionnelle et accompagnement BATY">
-            <div className="adv-cmp-h mono" role="row"><span role="columnheader">Recherche traditionnelle</span><span role="columnheader">Avec BATY Advisory</span></div>
+          <h2 id="cx-why" className="h2 cx-h" data-reveal="">Une recherche qui commence <span className="accent">par votre quotidien.</span></h2>
+          <div className="cx-cmp" role="table" aria-label="Recherche traditionnelle et accompagnement BATY">
+            <div className="cx-cmp-h mono" role="row"><span role="columnheader">Recherche traditionnelle</span><span role="columnheader">Avec BATY Advisory</span></div>
             {COMPARE.map((c, i) => (
-              <div key={c.a} className="adv-cmp-r" role="row" data-reveal="" style={{ ["--d" as string]: `${i * 0.05}s` }}>
+              <div key={c.a} className="cx-cmp-r" role="row" data-reveal="" style={{ ["--d" as string]: `${i * 0.05}s` }}>
                 <span role="cell" className="muted">{c.a}</span>
                 <span role="cell">{c.b}</span>
               </div>
@@ -104,16 +104,16 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section env-paper" aria-labelledby="adv-how">
+      <section className="section env-paper" aria-labelledby="cx-how">
         <div className="wrap">
           <p className="chapter" data-reveal=""><b>03</b><span className="ch-of">/ 06</span><span className="ch-dot">·</span>Comment</p>
-          <h2 id="adv-how" className="h2 adv-h" data-reveal="">Cinq étapes, <span className="accent">et ce que chacune vous apporte.</span></h2>
-          <ol className="adv-stages">
+          <h2 id="cx-how" className="h2 cx-h" data-reveal="">Cinq étapes, <span className="accent">et ce que chacune vous apporte.</span></h2>
+          <ol className="cx-stages">
             {STAGES.map((s) => (
-              <li key={s.n} className="adv-stage" data-reveal="">
-                <div className="adv-stage-h"><span className="mono muted">{s.n}</span><h3 className="adv-stage-t">{s.t}</h3></div>
-                <p className="adv-stage-b">{s.benefit}</p>
-                <dl className="adv-stage-d">
+              <li key={s.n} className="cx-stage" data-reveal="">
+                <div className="cx-stage-h"><span className="mono muted">{s.n}</span><h3 className="cx-stage-t">{s.t}</h3></div>
+                <p className="cx-stage-b">{s.benefit}</p>
+                <dl className="cx-stage-d">
                   <div><dt className="mono muted">Ce que nous faisons</dt><dd>{s.what}</dd></div>
                   <div><dt className="mono muted">Ce que vous recevez</dt><dd>{s.get}</dd></div>
                 </dl>
@@ -123,18 +123,18 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section dark adv-analysis" data-tone="dark" aria-labelledby="adv-an">
-        <div className="wrap adv-an-grid">
+      <section className="section dark cx-analysis" data-tone="dark" aria-labelledby="cx-an">
+        <div className="wrap cx-an-grid">
           <div className="stack" style={{ ["--stack" as string]: "1.5rem" }}>
             <p className="chapter" data-reveal=""><b>04</b><span className="ch-of">/ 06</span><span className="ch-dot">·</span>L&apos;analyse indépendante</p>
-            <h2 id="adv-an" className="h2" data-reveal="">Ce qu&apos;une analyse BATY <span className="accent">vous apprend avant l&apos;offre.</span></h2>
+            <h2 id="cx-an" className="h2" data-reveal="">Ce qu&apos;une analyse BATY <span className="accent">vous apprend avant l&apos;offre.</span></h2>
             <p className="lead muted" data-reveal="">Chaque bien retenu fait l&apos;objet d&apos;une lecture complète. Les données estimées et les constats vérifiés sont toujours distingués.</p>
-            <div className="adv-sig" aria-hidden="true">
+            <div className="cx-sig" aria-hidden="true">
               <Signature values={{ silence: 72, light: 86, nature: 80, time: 64, comfort: null }} labels="names" />
               <p className="mono muted">Profil BATY · confort : données insuffisantes</p>
             </div>
           </div>
-          <ul className="adv-an-list">
+          <ul className="cx-an-list">
             {ANALYSIS.map((a, i) => (
               <li key={a.t} data-reveal="" style={{ ["--d" as string]: `${i * 0.06}s` }}>
                 <span className="mono">0{i + 1}</span>
@@ -145,13 +145,13 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section env-limestone" aria-labelledby="adv-commit">
-        <div className="wrap adv-commit">
+      <section className="section env-limestone" aria-labelledby="cx-commit">
+        <div className="wrap cx-commit">
           <Img k="stone1" ratio="4 / 5" sizes="(min-width: 1000px) 34vw, 92vw" caption="Pierre et bois" />
           <div className="stack" style={{ ["--stack" as string]: "2rem" }}>
             <p className="chapter" data-reveal=""><b>05</b><span className="ch-of">/ 06</span><span className="ch-dot">·</span>Nos engagements</p>
-            <h2 id="adv-commit" className="h2" data-reveal="">De votre côté <span className="accent">de la table.</span></h2>
-            <ul className="adv-commits">
+            <h2 id="cx-commit" className="h2" data-reveal="">De votre côté <span className="accent">de la table.</span></h2>
+            <ul className="cx-commits">
               <li><b>Indépendance.</b> Nous conseillons l&apos;acquéreur, jamais le vendeur du même bien.</li>
               <li><b>Transparence.</b> Chaque information indique sa source, sa date et son niveau de fiabilité.</li>
               <li><b>Honnêteté.</b> Si un bien ne vous correspond pas, nous vous le disons, même s&apos;il faut renoncer.</li>
@@ -161,19 +161,19 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="premier-entretien" className="section env-paper" aria-labelledby="adv-start">
-        <div className="wrap adv-start">
+      <section id="premier-entretien" className="section env-paper" aria-labelledby="cx-start">
+        <div className="wrap cx-start">
           <div className="stack" style={{ ["--stack" as string]: "1.5rem" }}>
             <p className="chapter"><b>06</b><span className="ch-of">/ 06</span><span className="ch-dot">·</span>Premier entretien</p>
-            <h2 id="adv-start" className="h2">Parlons de <span className="accent">votre projet.</span></h2>
+            <h2 id="cx-start" className="h2">Parlons de <span className="accent">votre projet.</span></h2>
             <p className="lead muted">Un premier échange sans engagement, pour comprendre ce que vous cherchez et vous dire honnêtement si nous pouvons vous aider.</p>
-            <div className="adv-faq">
+            <div className="cx-faq">
               {FAQ.map((f) => (
                 <details key={f.q}><summary>{f.q}</summary><p className="muted">{f.a}</p></details>
               ))}
             </div>
           </div>
-          <div className="adv-form">
+          <div className="cx-form">
             <LeadForm source="consultation" event="consultation_requested" submitLabel="Demander un premier entretien" messageLabel="Votre projet en quelques lignes (facultatif)" intro="Un conseiller BATY vous répond personnellement." />
           </div>
         </div>
