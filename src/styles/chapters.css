@@ -905,3 +905,9 @@ a.offer-row:hover .offer-arrow { transform: translateX(0.4rem); }
 .rep-2 { gap: 2rem; }
 @media (min-width: 900px) { .rep-head { grid-template-columns: 1fr auto; align-items: end; } .rep-2 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 699px) { .rep-table thead { display: none; } .rep-table tr { display: grid; gap: 0.25rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); } .rep-table td { border: 0; padding: 0; } .rep-table td:first-child { font-weight: 500; } }
+
+/* Address analysis — PDF download */
+.an-pdf { display: grid; gap: 1rem; align-items: center; padding: 1.25rem; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.an-pdf-t { font-size: 1.05rem; line-height: 1.4; max-width: 34rem; margin-top: 0.35rem; }
+.an-pdf .btn { justify-self: start; }
+@media (min-width: 760px) { .an-pdf { grid-template-columns: 1fr auto; } }

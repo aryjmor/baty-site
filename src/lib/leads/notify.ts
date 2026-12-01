@@ -42,24 +42,23 @@ export function emailConfigured() {
   return !!to && (!!process.env.SMTP_HOST || !!process.env.RESEND_API_KEY);
 }
 
+type Attachment = { filename: string; content: Buffer; contentType: string };
+type Mail = { to: string; subject: string; text: string; replyTo?: string; attachments?: Attachment[] };
+
 /**
- * Sends the lead to the team by e-mail. SMTP first (e.g. an Infomaniak mailbox:
- * mail.infomaniak.com, port 465), Resend as an alternative. Returns false when no
- * channel is configured or sending failed. Never throws.
+ * Sends one e-mail. SMTP first (e.g. an Infomaniak mailbox: mail.infomaniak.com, port 465),
+ * Resend as an alternative. Returns false when no channel is configured or sending failed. Never throws.
  */
-export async function notifyTeam(lead: Lead): Promise<boolean> {
-  const to = process.env.LEAD_NOTIFICATION_TO;
-  if (!to) return false;
-  const { subject, text } = mail(lead);
+export async function sendMail(m: Mail): Promise<boolean> {
   if (process.env.SMTP_HOST) {
     try {
       const { createTransport } = await import("nodemailer");
       const port = Number(process.env.SMTP_PORT ?? 465);
       const t = createTransport({ host: process.env.SMTP_HOST, port, secure: port === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
-      await t.sendMail({ from: process.env.LEAD_NOTIFICATION_FROM ?? process.env.SMTP_USER, to, replyTo: lead.email, subject, text });
+      await t.sendMail({ from: process.env.LEAD_NOTIFICATION_FROM ?? process.env.SMTP_USER, to: m.to, replyTo: m.replyTo, subject: m.subject, text: m.text, attachments: m.attachments });
       return true;
     } catch (e) {
-      console.error("[lead] smtp failure", e);
+      console.error("[mail] smtp failure", e);
       return false;
     }
   }
@@ -69,10 +68,35 @@ export async function notifyTeam(lead: Lead): Promise<boolean> {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], reply_to: lead.email, subject, text }),
+      body: JSON.stringify({ from, to: [m.to], reply_to: m.replyTo, subject: m.subject, text: m.text, attachments: m.attachments?.map((a) => ({ filename: a.filename, content: a.content.toString("base64") })) }),
     });
     return r.ok;
   } catch {
     return false;
   }
+}
+
+/** Sends the lead to the team (optionally with the PDF the client received). */
+export async function notifyTeam(lead: Lead, attachments?: Attachment[]): Promise<boolean> {
+  const to = process.env.LEAD_NOTIFICATION_TO;
+  if (!to) return false;
+  const { subject, text } = mail(lead);
+  return sendMail({ to, replyTo: lead.email, subject, text, attachments });
+}
+
+/** Sends the automatic preliminary reading to the person who asked for it. */
+export async function sendReportToClient(lead: Lead, report: Attachment, address: string): Promise<boolean> {
+  const replyTo = process.env.LEAD_NOTIFICATION_TO;
+  const text = `Bonjour ${lead.firstName},
+
+Vous trouverez en pièce jointe la lecture préliminaire BATY de l'adresse suivante :
+${address}
+
+Elle rassemble ce que les données publiques suisses disent du bruit, de la lumière, de la nature, de la desserte et du bâtiment, avec leurs sources et leur niveau de confiance. Il s'agit d'une première lecture : rien n'a été mesuré sur place.
+
+Si vous envisagez d'acheter ce bien, répondez simplement à cet e-mail : nous vous expliquerons ce qu'une analyse approfondie peut vérifier avant une offre.
+
+L'équipe BATY
+${process.env.NEXT_PUBLIC_SITE_URL ?? "https://baty.ch"}`;
+  return sendMail({ to: lead.email, replyTo, subject: `Votre lecture préliminaire BATY — ${address}`, text, attachments: [report] });
 }

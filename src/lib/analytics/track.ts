@@ -3,7 +3,7 @@
  * non-identifying properties are sent — never addresses, contact details or profiles.
  */
 export type AnalyticsEvent =
-  | "address_search_started" | "address_selected" | "address_analysis_completed"
+  | "address_search_started" | "address_selected" | "address_analysis_completed" | "address_report_downloaded"
   | "lifestyle_match_started" | "lifestyle_step_completed" | "lifestyle_match_completed"
   | "property_viewed" | "property_inquiry_submitted" | "advisory_lead_submitted" | "consultation_requested";
 

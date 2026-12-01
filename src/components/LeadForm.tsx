@@ -36,7 +36,7 @@ const SUBJECT_BY_SOURCE: Record<LeadInput["source"], string> = {
   contact: "",
 };
 
-type State = { kind: "idle" } | { kind: "sending" } | { kind: "done"; reference: string } | { kind: "error"; message: string };
+type State = { kind: "idle" } | { kind: "sending" } | { kind: "done"; reference: string; reportSent?: boolean } | { kind: "error"; message: string };
 
 export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma demande", messageLabel = "Ce que vous aimeriez nous dire (facultatif)", event = "advisory_lead_submitted", intro, full = true, defaultSubject }: Props) {
   const id = useId();
@@ -73,9 +73,9 @@ export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma deman
     setState({ kind: "sending" });
     try {
       const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      const j = (await r.json().catch(() => null)) as { ok?: boolean; reference?: string; error?: string; fieldErrors?: Record<string, string> } | null;
+      const j = (await r.json().catch(() => null)) as { ok?: boolean; reference?: string; reportSent?: boolean; error?: string; fieldErrors?: Record<string, string> } | null;
       if (r.ok && j?.ok) {
-        setState({ kind: "done", reference: j.reference ?? "" });
+        setState({ kind: "done", reference: j.reference ?? "", reportSent: !!j.reportSent });
         track(event, { source });
         return;
       }
@@ -90,8 +90,17 @@ export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma deman
     return (
       <div className="lead-done" role="status">
         <p className="mono muted">Demande reçue{state.reference ? ` — réf. ${state.reference}` : ""}</p>
-        <p className="h3">Merci. Votre demande est entre de bonnes mains.</p>
-        <p className="muted">Un conseiller BATY reprend contact avec vous par e-mail. Vous n’avez rien d’autre à faire.</p>
+        {state.reportSent ? (
+          <>
+            <p className="h3">C&apos;est envoyé. Votre lecture préliminaire est dans votre boîte e-mail.</p>
+            <p className="muted">Pensez à vérifier vos indésirables. Si vous envisagez d&apos;acheter, répondez simplement à l&apos;e-mail.</p>
+          </>
+        ) : (
+          <>
+            <p className="h3">Merci. Votre demande est entre de bonnes mains.</p>
+            <p className="muted">BATY vous répond par e-mail. Vous n’avez rien d’autre à faire.</p>
+          </>
+        )}
       </div>
     );
 

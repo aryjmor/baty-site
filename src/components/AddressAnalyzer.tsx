@@ -10,7 +10,7 @@ import { Signature } from "./Signature";
 import { LeadForm } from "./LeadForm";
 
 type Hit = { id: string; label: string; e: number; n: number; lat: number; lon: number; featureId?: string };
-type Phase = { k: "search" } | { k: "confirm"; hit: Hit } | { k: "loading"; hit: Hit } | { k: "result"; data: AddressAnalysis } | { k: "error"; message: string };
+type Phase = { k: "search" } | { k: "confirm"; hit: Hit } | { k: "loading"; hit: Hit } | { k: "result"; data: AddressAnalysis; hit?: Hit } | { k: "error"; message: string };
 
 const NAMES: Record<Dimension, string> = { silence: "Silence", light: "Lumière", nature: "Nature", time: "Temps", comfort: "Confort" };
 const CONF: Record<string, string> = { high: "Confiance élevée", medium: "Confiance moyenne", low: "Confiance faible" };
@@ -73,7 +73,7 @@ export function AddressAnalyzer({ compact = false }: { compact?: boolean }) {
       if (r.status === 502) throw new Error("Les services de données publiques ne répondent pas pour le moment. Aucune valeur n'a été inventée : réessayez dans quelques minutes.");
       if (!r.ok) throw new Error("L'analyse n'a pas pu être générée pour cette adresse.");
       const data = (await r.json()) as AddressAnalysis;
-      setPhase({ k: "result", data });
+      setPhase({ k: "result", data, hit });
       track("address_analysis_completed", { mode: data.mode, available: data.living.available });
     } catch (e) {
       setPhase({ k: "error", message: e instanceof Error ? e.message : "Erreur inattendue." });
@@ -153,7 +153,7 @@ export function AddressAnalyzer({ compact = false }: { compact?: boolean }) {
         </div>
       )}
 
-      {phase.k === "result" && <Result data={phase.data} onReset={reset} refEl={resultRef} />}
+      {phase.k === "result" && <Result data={phase.data} hit={phase.hit} onReset={reset} refEl={resultRef} />}
     </div>
   );
 }
@@ -174,8 +174,28 @@ function fmt(v: DimensionScore["indicators"][number]) {
   return `${v.value}${v.unit ? " " + v.unit : ""}`;
 }
 
-function Result({ data, onReset, refEl }: { data: AddressAnalysis; onReset: () => void; refEl: React.RefObject<HTMLDivElement | null> }) {
+function Result({ data, hit, onReset, refEl }: { data: AddressAnalysis; hit?: Hit; onReset: () => void; refEl: React.RefObject<HTMLDivElement | null> }) {
   const [ask, setAsk] = useState(false);
+  const [pdf, setPdf] = useState<"idle" | "busy" | "error">("idle");
+  /** What the server needs to rebuild this analysis (scores are never sent by the client). */
+  const reportReq = { label: hit?.label ?? data.address.label, e: data.address.e, n: data.address.n, lat: data.address.lat, lon: data.address.lon, featureId: hit?.featureId, demo: data.mode === "demo" };
+  const download = async () => {
+    setPdf("busy");
+    try {
+      const r = await fetch("/api/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(reportReq) });
+      if (!r.ok) throw new Error(String(r.status));
+      const url = URL.createObjectURL(await r.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = (r.headers.get("Content-Disposition")?.match(/filename="([^"]+)"/)?.[1]) ?? "BATY-lecture-preliminaire.pdf";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      setPdf("idle");
+      track("address_report_downloaded", { mode: data.mode });
+    } catch {
+      setPdf("error");
+    }
+  };
   const values = Object.fromEntries(DIMENSIONS.map((d) => [d, data.living.dimensions[d].score])) as Record<Dimension, number | null>;
   const demo = data.mode === "demo";
   return (
@@ -233,6 +253,15 @@ function Result({ data, onReset, refEl }: { data: AddressAnalysis; onReset: () =
       </details>
       <p className="notice">{data.disclaimer}</p>
 
+      <div className="an-pdf">
+        <div>
+          <p className="mono muted">Votre lecture préliminaire</p>
+          <p className="an-pdf-t">Gardez cette analyse en PDF : les cinq dimensions, leurs sources et ce qui reste à vérifier.</p>
+          {pdf === "error" && <p className="error" role="alert">Le PDF n&apos;a pas pu être généré. Réessayez dans un instant.</p>}
+        </div>
+        <button className="btn" type="button" onClick={download} disabled={pdf === "busy"} aria-busy={pdf === "busy"}>{pdf === "busy" ? "Préparation du PDF…" : "Télécharger le PDF"} <span className="arrow">↓</span></button>
+      </div>
+
       <div className="an-paths">
         <p className="mono muted">Et maintenant ?</p>
         <Link href={href("match")} className="an-path">
@@ -250,11 +279,11 @@ function Result({ data, onReset, refEl }: { data: AddressAnalysis; onReset: () =
       <div className="an-next">
         {!ask ? (
           <div className="row">
-            <button className="btn" onClick={() => setAsk(true)}>Recevoir mon analyse personnalisée <span className="arrow">→</span></button>
+            <button className="btn btn-ghost" onClick={() => setAsk(true)}>Recevoir le PDF par e-mail</button>
             <button className="btn btn-ghost" onClick={onReset}>Analyser une autre adresse</button>
           </div>
         ) : (
-          <LeadForm source="address_analysis" event="consultation_requested" submitLabel="Recevoir mon analyse" messageLabel="Votre projet pour ce lieu (facultatif)" payload={{ address: data.address.label, mode: data.mode, livingScore: data.living.score }} intro="Un conseiller BATY complète cette lecture préliminaire : mesures sur place, trajets vers vos destinations, état du bâtiment." />
+          <LeadForm source="address_analysis" event="consultation_requested" submitLabel="Recevoir le PDF par e-mail" messageLabel="Votre projet pour ce lieu (facultatif)" payload={{ address: data.address.label, mode: data.mode, livingScore: data.living.score, report: reportReq }} intro="Nous vous envoyons cette lecture préliminaire en PDF. Si vous envisagez d'acheter, dites-le-nous : nous vous expliquerons ce qu'une analyse approfondie peut vérifier avant une offre." />
         )}
       </div>
     </div>

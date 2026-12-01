@@ -16,6 +16,8 @@ const securityHeaders = [
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // pdfkit reads its font metrics from node_modules at runtime: keep it out of the bundle.
+  serverExternalPackages: ["pdfkit"],
   // Shared hosting reports many CPUs but little RAM: cap build workers.
   experimental: { cpus: Number(process.env.BUILD_CPUS || 2), workerThreads: false },
   ...(isExport
