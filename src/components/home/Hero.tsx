@@ -21,8 +21,8 @@ export function Hero() {
 
       <div className="wrap hero2-inner">
         <h1 id="hero-title" className="hero2-title">
-          <span className="hl"><span style={{ ["--d" as string]: "0.35s" }}>Nous mesurons</span></span>
-          <span className="hl"><span style={{ ["--d" as string]: "0.43s" }}>la qualité</span></span>
+          <span className="hl"><span style={{ ["--d" as string]: "0.35s" }}>Nous mesurons</span></span>{" "}
+          <span className="hl"><span style={{ ["--d" as string]: "0.43s" }}>la qualité</span></span>{" "}
           <span className="hl"><span style={{ ["--d" as string]: "0.51s" }} className="accent">d’un lieu de vie.</span></span>
         </h1>
         <div className="hero2-foot hero-in" style={{ ["--d" as string]: "0.9s" }}>

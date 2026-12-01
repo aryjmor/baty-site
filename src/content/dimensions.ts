@@ -39,7 +39,7 @@ export const dimensions: DimensionContent[] = [
     distinction: "Distance réelle à pied, pas à vol d'oiseau, lors de l'analyse complète.", image: "path6", sources: "swisstopo — swissTLM3D · OpenStreetMap",
   },
   {
-    id: "time", n: "04", name: "Temps", question: "Combien de temps aurez-vous pour vivre ?",
+    id: "time", n: "04", name: "Temps", question: "Combien de temps passerez-vous dans les transports ?",
     body: "Vingt minutes de trajet en plus, cinq jours par semaine, c'est plus d'une semaine entière par an. Nous traduisons la desserte, les trajets quotidiens et l'accès aux écoles et services en heures de vie.",
     measure: "Classe de desserte en transports publics, arrêt le plus proche, trajet porte-à-porte vers vos destinations.",
     annotation: "TEMPS / 25 MIN", example: { value: "25", unit: "min", caption: "Porte-à-porte vers le centre" },
