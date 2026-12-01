@@ -62,7 +62,8 @@ export type LivingProfile = {
   summary: string;
   criteria: string[];
   nextAction: { label: string; detail: string };
-  areas: { name: string; why: string }[];
+  /** Sector leads. `matches` = the person's priorities this sector is generally known for; never a score. */
+  areas: { name: string; why: string; region: string; matches: Dimension[] }[];
   /** Typed places outside BATY coverage (no sector reading published yet). */
   unknownPlaces: string[];
   completeness: number;
@@ -149,18 +150,20 @@ export function buildProfile(a: MatchAnswers): LivingProfile {
     const named = AREA_HINTS.filter((h) => a.places.some((p) => !isRegion(p) && norm1(h.name).includes(norm1(p))));
     const wanted = new Set<Region>(a.places.flatMap((p) => (p === "Canton de Vaud" ? VAUD : AREA_HINTS.some((h) => h.region === p) ? [p as Region] : [])));
     named.forEach((h) => wanted.add(h.region));
+    const top = new Set(ranked.slice(0, 3));
+    const fit = (h: (typeof AREA_HINTS)[number]) => h.tags.filter((t) => top.has(t));
     const byScore = [...AREA_HINTS].sort((x, y) => score(y) - score(x));
     // Only places the person typed and that BATY does not cover: suggest nothing rather than
     // send them to Geneva by default (the profile then says which places are outside its coverage).
     if (!wanted.size && unknownPlaces.length) {
-      return a.openToSuggestions ? byScore.slice(0, 2).map((h) => ({ name: h.name, why: `${h.why} Hors de vos lieux choisis, à considérer si votre recherche s'élargit.` })) : [];
+      return a.openToSuggestions ? byScore.slice(0, 2).map((h) => ({ name: h.name, region: h.region, matches: fit(h), why: `${h.why} Hors de vos lieux choisis, à considérer si votre recherche s'élargit.` })) : [];
     }
     const inRegion = wanted.size ? [...named, ...byScore.filter((h) => wanted.has(h.region) && !named.includes(h))] : byScore;
-    const picks = inRegion.slice(0, 3).map((h) => ({ name: h.name, why: h.why }));
+    const picks = inRegion.slice(0, 3).map((h) => ({ name: h.name, region: h.region, matches: fit(h), why: h.why }));
     // Open to suggestions: one place outside the chosen regions they may not have considered.
     if (wanted.size && a.openToSuggestions) {
       const other = byScore.find((h) => !wanted.has(h.region));
-      if (other) picks.push({ name: other.name, why: `${other.why} À considérer aussi, hors des secteurs choisis.` });
+      if (other) picks.push({ name: other.name, region: other.region, matches: fit(other), why: `${other.why} À considérer aussi, hors des secteurs choisis.` });
     }
     return picks;
   })();

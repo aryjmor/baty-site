@@ -125,7 +125,7 @@ export function AddressAnalyzer({ compact = false }: { compact?: boolean }) {
           {shownState === "empty" && <p className="small muted">Aucune adresse trouvée. Essayez avec le numéro, la rue et la localité.</p>}
           {searchState === "unavailable" && (
             <div className="notice stack" style={{ ["--stack" as string]: "0.75rem" }}>
-              <p>La recherche d&apos;adresses n&apos;est pas disponible dans cet environnement. Vous pouvez découvrir le format de l&apos;analyse avec des données d&apos;exemple.</p>
+              <p>La recherche d&apos;adresses est momentanément indisponible. Réessayez dans un instant, ou découvrez le format de l&apos;analyse avec un exemple.</p>
               <button className="btn btn-ghost" type="button" onClick={runDemo}>Voir une analyse de démonstration</button>
             </div>
           )}

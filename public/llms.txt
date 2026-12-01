@@ -1,0 +1,22 @@
+# BATY
+
+> BATY est un conseil immobilier indépendant côté acquéreur à Genève et en Suisse romande. BATY recherche, analyse et sélectionne les biens qui correspondent au mode de vie de l'acheteur, en lisant ce que les annonces ne disent pas : bruit, lumière, nature, temps de trajet et bâtiment, à partir de données publiques suisses.
+
+BATY ne vend pas de biens et ne représente aucun vendeur. Les scores en ligne sont des lectures préliminaires fondées sur des données publiques modélisées, jamais des mesures sur place.
+
+## Services
+- [Nos services](https://baty.ch/fr/services): trois façons de travailler avec BATY — Intelligence (analyse d'adresse en ligne gratuite), Expertise (analyse approfondie avant l'offre, sur devis), Advisory (recherche immobilière sur mandat).
+- [BATY Advisory](https://baty.ch/fr/advisory): accompagnement de l'acheteur, de la définition du projet à la signature.
+- [Analyser une adresse](https://baty.ch/fr/analyse-adresse): lecture préliminaire gratuite d'une adresse suisse (bruit, soleil, nature, desserte, bâtiment).
+- [Démarrer ma recherche](https://baty.ch/fr/recherche-immobiliere): questionnaire en sept étapes, profil immédiat sans compte.
+
+## Comprendre la méthode
+- [Notre approche](https://baty.ch/fr/concept)
+- [Méthode et Living Score](https://baty.ch/fr/methode)
+- [Vivre autour de Genève](https://baty.ch/fr/geneve): pages communes (Genève, Carouge, Cologny, Lancy, Veyrier, Chêne-Bougeries, Vandœuvres, Versoix, Coppet, Nyon).
+
+## Journal
+- [Journal](https://baty.ch/fr/journal): articles sur le bruit, les trajets, la Lex Koller et le Léman Express, avec sources officielles.
+
+## Contact
+- [Contact](https://baty.ch/fr/contact) — hello@baty.ch — Place du Bourg-de-Four 4, 1204 Genève

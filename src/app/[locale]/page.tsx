@@ -11,8 +11,8 @@ import { Conversion } from "@/components/home/Conversion";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Conseil immobilier à Genève, côté acheteur — BATY",
-  description: "BATY analyse ce que les annonces ne disent pas : bruit, lumière, nature, trajets, bâtiment. Conseil immobilier indépendant côté acheteur à Genève.",
+  title: "Chasseur immobilier indépendant à Genève — BATY",
+  description: "Chasseur immobilier indépendant à Genève : BATY recherche, analyse et sélectionne les biens adaptés à votre vie — bruit, lumière, nature, trajets.",
   path: "/fr",
 });
 

@@ -10,7 +10,7 @@ import { Signature } from "@/components/Signature";
 import { LeadForm } from "@/components/LeadForm";
 
 export const metadata = pageMeta({
-  title: "Chasseur immobilier à Genève, côté acheteur — BATY Advisory",
+  title: "Conseil achat immobilier à Genève — BATY Advisory",
   description: "BATY Advisory vous accompagne dans la recherche et l'achat de votre bien à Genève : sélection, analyse indépendante, avis sur le prix, négociation.",
   path: "/fr/advisory",
 });

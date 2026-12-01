@@ -5,7 +5,7 @@ import { href } from "@/i18n/config";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Analyse d'adresse : bruit, soleil, transports",
+  title: "Analyse d'adresse en Suisse : bruit, soleil, transports",
   description: "Saisissez une adresse en Suisse : BATY lit gratuitement les données officielles sur le bruit, l'ensoleillement, la nature, la desserte et le bâtiment.",
   path: "/fr/analyse-adresse",
 });

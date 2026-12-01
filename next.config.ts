@@ -21,7 +21,7 @@ const config: NextConfig = {
   ...(isExport
     ? { output: "export", trailingSlash: true, images: { unoptimized: true } }
     : {
-        images: { formats: ["image/webp"], minimumCacheTTL: 31536000, qualities: [75, 85, 90], deviceSizes: [390, 640, 828, 1080, 1440, 1920] },
+        images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 31536000, qualities: [75, 85, 90], deviceSizes: [390, 640, 828, 1080, 1440, 1920] },
         async headers() {
           return [{ source: "/:path*", headers: securityHeaders }];
         },

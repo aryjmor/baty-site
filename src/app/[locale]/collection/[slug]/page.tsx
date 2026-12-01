@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <Img k={p.hero} sizes="(min-width: 1100px) 55vw, 92vw" ratio="4 / 3" caption priority />
         <div className="stack" style={{ ["--stack" as string]: "2rem" }}>
           <p className="lead">{p.overview}</p>
-          <dl className="facts">{p.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}<div><dt>Prix</dt><dd>{p.price ?? "Sur demande"}</dd></div><div><dt>Statut</dt><dd>{STATUS_LABEL[p.status]}</dd></div></dl>
+          <dl className="facts">{p.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}<div><dt>Prix</dt><dd>{illus ? "Non applicable — exemple éditorial" : (p.price ?? "Sur demande")}</dd></div><div><dt>Statut</dt><dd>{STATUS_LABEL[p.status]}</dd></div></dl>
           <a href="#visite" className="btn" style={{ justifySelf: "start" }}>{illus ? "Être informé de lieux similaires" : "Demander une visite"} <span className="arrow">→</span></a>
         </div>
       </section>

@@ -129,7 +129,7 @@ export function Header() {
             <span className="hd-cta-l">Démarrer ma recherche <span className="arrow">→</span></span>
           </Link>
 
-          <button className="hd-cell hd-menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
+          <button className="hd-cell hd-menu" aria-expanded={open} aria-controls="menu" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setOpen((o) => !o)}>
             <span className="hd-menu-l" key={open ? "c" : "o"}>{open ? "Fermer" : "Menu"}</span>
             <span className="hd-burger" aria-hidden="true"><i /><i /></span>
           </button>

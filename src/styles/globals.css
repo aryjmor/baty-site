@@ -13,7 +13,7 @@
   --forest-deep: #2f3b31;
   --mineral: #a4a39a;
   --earth: #b6a18b;
-  --clay: #8b6b4e; /* 10 % accent — AA on white (4.9:1) */
+  --clay: #84644a; /* 10 % accent — AA on white and on limestone (≥ 4.7:1) */
   --night: #171d19;
   --night-2: #1d2420;
   --night-3: #252d28;
@@ -141,7 +141,7 @@ ul, ol { padding: 0; list-style: none; }
   font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--muted);
 }
-.chapter .ch-of { color: var(--muted); opacity: 0.7; }
+.chapter .ch-of { color: var(--muted); }
 .chapter .ch-dot { color: var(--muted); }
 .chapter b { color: var(--accent-2); font-weight: 500; }
 

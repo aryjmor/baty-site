@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import { large, type ImageKey } from "@/content/images";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildProfile, emptyAnswers, FINANCING, fmtChf, PRIORITIES, PROJECTS, TIMINGS, type MatchAnswers, type PriorityId } from "@/lib/lifestyle/profile";
 import { DIMENSIONS } from "@/lib/scoring/types";
@@ -196,10 +198,31 @@ export function LifestyleMatch() {
               </p>
             )}
             {profile.areas.length > 0 && (
-              <div className="card">
-                <p className="mono muted">Pistes de secteurs à explorer — repères éditoriaux, pas un classement</p>
-                <ul className="stack" style={{ ["--stack" as string]: "0.6rem" }}>{profile.areas.map((x) => <li key={x.name}><b>{x.name}</b> <span className="muted">— {x.why}</span></li>)}</ul>
-              </div>
+              <section className="lm-areas" aria-labelledby="lm-areas-t">
+                <h3 id="lm-areas-t" className="h3">Votre futur lieu de vie <span className="accent">se dessine.</span></h3>
+                <p className="small muted">Pistes de secteurs issues de vos priorités et des caractéristiques générales de chaque secteur. Ce n&apos;est ni un classement ni un score : rien n&apos;est mesuré à une adresse précise à ce stade.</p>
+                <ul className="lm-area-list">
+                  {profile.areas.map((x, i) => {
+                    const pool = REGION_IMG[x.region] ?? ["lake1"];
+                    const seen = profile.areas.slice(0, i).filter((y) => y.region === x.region).length;
+                    const im = large(pool[seen % pool.length]!);
+                    return (
+                      <li key={x.name} className="lm-area">
+                        <div className="lm-area-img"><Image src={im.src} alt="" fill sizes="(min-width: 900px) 22vw, 90vw" /></div>
+                        <p className="mono muted">{x.region}</p>
+                        <p className="lm-area-name">{x.name}</p>
+                        {x.matches.length > 0 && <p className="lm-area-fit">Correspond à : {x.matches.map((d) => DIM_FR[d]).join(" · ")}</p>}
+                        <p className="small">{x.why}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="lm-unknown">
+                  <p className="mono muted">Ce que nous ne savons pas encore</p>
+                  <ul className="small muted"><li>Le bruit, la lumière et la vue à une adresse précise</li><li>Vos temps de trajet réels, porte-à-porte</li><li>Les biens effectivement disponibles dans votre budget</li></ul>
+                </div>
+                <button className="btn" onClick={() => go(6)}>Confier ma recherche à BATY <span className="arrow">→</span></button>
+              </section>
             )}
             <div className="card"><p className="mono muted">Prochaine étape suggérée</p><p className="h3">{profile.nextAction.label}</p><p className="muted">{profile.nextAction.detail}</p></div>
             <div className="match-nav"><button className="btn btn-ghost" onClick={() => go(3)}>Ajuster mes priorités</button><button className="btn" onClick={() => go(6)}>Recevoir mon profil complet <span className="arrow">→</span></button></div>
@@ -209,7 +232,7 @@ export function LifestyleMatch() {
         {step === 6 && (
           <div className="match-step">
             <h2 ref={heading} tabIndex={-1} className="match-q">Où pouvons-nous vous écrire ?</h2>
-            <p className="muted">Nous vous adressons votre profil complet et, si vous le souhaitez, proposons un premier entretien avec un conseiller. Seuls votre prénom et votre e-mail sont nécessaires.</p>
+            <p className="muted">Nous vous adressons votre profil complet et, si vous le souhaitez, proposons un premier entretien avec un conseiller. Seuls votre nom et votre e-mail sont nécessaires.</p>
             <LeadForm source="lifestyle_match" payload={payload} submitLabel="Recevoir mon profil" event="advisory_lead_submitted" messageLabel="Autre chose à nous dire ? (facultatif)" />
             <div><button className="link" onClick={() => go(5)}>← Revenir à mon profil</button></div>
           </div>
@@ -218,6 +241,9 @@ export function LifestyleMatch() {
     </div>
   );
 }
+
+/** Editorial landscape per region (concept imagery, not a specific property). */
+const REGION_IMG: Record<string, ImageKey[]> = { "Genève (ville)": ["lake2", "interior1"], "Rive gauche": ["villa2", "path4", "villa1"], "Rive droite": ["lake5", "path2", "lake4"], "Campagne genevoise": ["path1", "path6"], "Nyon et La Côte": ["lake1", "lake6"], "Lausanne": ["lake6", "lake1"] };
 
 function Nav({ onBack, onNext, nextLabel = "Continuer" }: { onBack?: () => void; onNext: () => void; nextLabel?: string }) {
   return (

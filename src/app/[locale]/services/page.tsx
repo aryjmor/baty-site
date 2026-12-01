@@ -52,6 +52,7 @@ export default function Page() {
                   <p className="svc-price">{s.price}</p>
                   <p className="small muted">{s.priceNote}</p>
                   <Link href={href(s.cta.route)} className={s.dark ? "btn" : "btn btn-ghost"}>{s.cta.label} <span className="arrow">→</span></Link>
+                  {s.id === "expertise" && <Link href={href("sampleReport")} className="link small">Voir un exemple de rapport (illustratif)</Link>}
                 </div>
               </li>
             ))}

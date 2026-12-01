@@ -266,7 +266,7 @@
 .gm-north path { fill: #ece9e1; }
 .gm-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .gm-legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
-.gm-legend .gm-src { flex-basis: 100%; text-transform: none; letter-spacing: 0.02em; opacity: 0.8; }
+.gm-legend .gm-src { flex-basis: 100%; text-transform: none; letter-spacing: 0.02em; color: #b9bdb3; }
 .lg { display: inline-block; width: 1.1rem; height: 0.6rem; }
 .lg-lake { background: color-mix(in oklab, #8fa7a9 40%, transparent); border: 1px solid #8fa7a9; }
 .lg-river { height: 0; border-top: 1.5px solid #8fa7a9; }
@@ -467,7 +467,7 @@ pre.summary { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0
 .hero2-inner { pointer-events: none; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.75rem, 3vw, 2.5rem); padding-top: calc(var(--header-h) + 2rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .hero2-title { font-size: clamp(2.6rem, 0.6rem + 5.6vw, 8.25rem); line-height: 0.92; letter-spacing: -0.05em; font-weight: 500; text-wrap: balance; text-shadow: 0 1px 30px oklch(0.15 0.01 150 / 0.25); }
 .hero2-title .hl { display: block; overflow: hidden; padding-bottom: 0.22em; margin-bottom: -0.22em; }
-.hero2-title .hl > span { display: inline-block; animation: rise 1.25s var(--ease) both; animation-delay: var(--d); }
+.hero2-title .hl > span { display: inline-block; animation: rise 0.9s var(--ease) both; animation-delay: var(--d); }
 .hero2 .accent { color: #dfe5d9; }
 .hero2-foot { display: grid; gap: 1.5rem; align-items: end; }
 .hero2-lead { font-size: clamp(1.1rem, 1rem + 0.45vw, 1.4rem); line-height: 1.4; letter-spacing: -0.01em; max-width: 32rem; color: color-mix(in oklch, var(--paper) 92%, transparent); }
@@ -878,3 +878,30 @@ a.offer-row:hover .offer-arrow { transform: translateX(0.4rem); }
 
 .conv-pos { font-size: clamp(2.4rem, 1rem + 4.6vw, 6.25rem); max-width: 17ch; line-height: 0.98; }
 .conv-sig { text-transform: none; letter-spacing: 0.02em; color: color-mix(in oklch, var(--paper) 70%, transparent); }
+
+/* Lifestyle Match — sector leads (no scores) */
+.lm-areas { display: grid; gap: 1.25rem; border-top: 1px solid var(--line-strong); padding-top: 1.5rem; }
+.lm-area-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.lm-area { display: grid; gap: 0.45rem; align-content: start; }
+.lm-area-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--stone); margin-bottom: 0.4rem; }
+.lm-area-img img { object-fit: cover; }
+.lm-area-name { font-size: 1.6rem; letter-spacing: -0.03em; line-height: 1.05; }
+.lm-area-fit { color: var(--forest); font-size: 0.95rem; }
+.lm-unknown { display: grid; gap: 0.4rem; padding: 1rem 1.1rem; border: 1px dashed var(--line-strong); }
+.lm-unknown ul { margin: 0; padding-left: 1.1rem; }
+.lm-areas > .btn { justify-self: start; }
+@media (min-width: 760px) { .lm-area-list { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
+
+/* Sample report (illustrative) */
+.rep { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.rep-head { display: grid; gap: 1.5rem; border-top: 1px solid var(--fg); padding-top: 1.25rem; }
+.rep-sig { color: var(--forest); max-width: 20rem; }
+.rep-block { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.rep-h { display: flex; gap: 0.75rem; align-items: baseline; font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); letter-spacing: -0.03em; font-weight: 500; }
+.rep-h .mono { color: var(--accent-2); }
+.rep-table { width: 100%; border-collapse: collapse; }
+.rep-table th, .rep-table td { text-align: left; vertical-align: top; padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--line); }
+.rep ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.rep-2 { gap: 2rem; }
+@media (min-width: 900px) { .rep-head { grid-template-columns: 1fr auto; align-items: end; } .rep-2 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 699px) { .rep-table thead { display: none; } .rep-table tr { display: grid; gap: 0.25rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); } .rep-table td { border: 0; padding: 0; } .rep-table td:first-child { font-weight: 500; } }

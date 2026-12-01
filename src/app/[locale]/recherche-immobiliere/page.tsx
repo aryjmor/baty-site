@@ -3,7 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Démarrer ma recherche à Genève — Lifestyle Match",
+  title: "Recherche immobilière à Genève : où vivre selon vous",
   description: "Sept questions pour définir votre profil de vie et découvrir les communes autour de Genève qui vous correspondent. Résultat immédiat, sans compte.",
   path: "/fr/recherche-immobiliere",
 });
