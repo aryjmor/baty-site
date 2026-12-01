@@ -64,7 +64,7 @@ export function CollectionPreview() {
         <div className="coll2-foot">
           <p className="h3">Votre futur lieu de vie n&apos;est peut-être pas encore sur le marché.</p>
           <div className="row">
-            <Link href={href("match")} className="btn">Trouver mon lieu de vie <span className="arrow">→</span></Link>
+            <Link href={href("match")} className="btn">Démarrer ma recherche <span className="arrow">→</span></Link>
             <Link href={href("collection")} className="btn btn-ghost">Voir la collection</Link>
           </div>
         </div>

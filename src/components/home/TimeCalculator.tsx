@@ -73,7 +73,7 @@ export function TimeCalculator() {
             <Slider id="cs" label="Temps économisé par trajet" v={saved} set={setSaved} min={5} max={60} unit="min" />
             <Slider id="cd" label="Jours de déplacement par semaine" v={days} set={setDays} min={1} max={7} unit="j" />
             <p className="small muted">Simulation sur {WEEKS} semaines, avec un aller-retour quotidien. Scénario hypothétique, pas une estimation de trajet réel.</p>
-            <Link href={href("match")} className="btn">Trouver mon lieu de vie <span className="arrow">→</span></Link>
+            <Link href={href("match")} className="btn">Démarrer ma recherche <span className="arrow">→</span></Link>
             <p className="small muted">BATY calcule ensuite vos trajets réels, porte à porte, vers vos propres destinations.</p>
           </div>
 

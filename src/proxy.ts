@@ -18,7 +18,18 @@ function safeEqual(a: string, b: string) {
 }
 const deny = () => new NextResponse("Authentification requise", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="BATY back-office", charset="UTF-8"' } });
 
+/** Canonical host: www.baty.ch → baty.ch (308, path and query preserved). */
+function wwwRedirect(req: NextRequest) {
+  const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0]!.trim().toLowerCase().replace(/:\d+$/, "");
+  if (!host.startsWith("www.")) return null;
+  return NextResponse.redirect(`https://${host.slice(4)}${req.nextUrl.pathname}${req.nextUrl.search}`, 308);
+}
+const isBackOffice = (path: string) => path === "/admin" || path.startsWith("/admin/") || path.startsWith("/api/admin/");
+
 export async function proxy(req: NextRequest) {
+  const redirect = wwwRedirect(req);
+  if (redirect) return redirect;
+  if (!isBackOffice(req.nextUrl.pathname)) return NextResponse.next();
   const users = (process.env.ADMIN_USERS ?? "").split(",").map((u) => u.trim()).filter(Boolean).map((u) => { const [email, hash, role] = u.split(":"); return { email, hash, role }; });
   if (!users.length) return new NextResponse("Back-office non configuré (ADMIN_USERS).", { status: 503 });
   const h = req.headers.get("authorization");
@@ -37,4 +48,4 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/admin/:path*", "/api/admin/:path*"] };
+export const config = { matcher: ["/((?!_next/static|_next/image).*)"] };

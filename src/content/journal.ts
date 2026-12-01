@@ -116,6 +116,6 @@ export const articles: Article[] = [
       { p: "Définissez vos destinations réelles et leurs fréquences, puis comparez les adresses en temps porte-à-porte aux heures où vous vous déplacez. Notre calculateur vous permet d'estimer l'écart entre deux scénarios ; l'analyse personnalisée BATY le chiffre pour vos destinations." },
     ],
     sources: [{ label: "Calcul BATY — scénarios hypothétiques, voir le calculateur", url: "/fr#temps" }],
-    related: [{ label: "Trouver mon lieu de vie", href: "/fr/recherche-immobiliere" }, { label: "La géographie de la vie", href: "/fr/geneve" }],
+    related: [{ label: "Démarrer ma recherche", href: "/fr/recherche-immobiliere" }, { label: "La géographie de la vie", href: "/fr/geneve" }],
   },
 ];

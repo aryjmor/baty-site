@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { href } from "@/i18n/config";
-import { mainNav } from "@/content/navigation";
+import { mainNav, menuExtra } from "@/content/navigation";
 import { Signature } from "./Signature";
 
 /** BATY logomark — the five-line Profil signature, reduced to a glyph. */
@@ -125,8 +125,8 @@ export function Header() {
 
           {/* Language switcher (FR / EN / DE) returns once the translations exist. */}
 
-          <Link href={href("match")} className="hd-cta" tabIndex={onHero && !open ? -1 : undefined} aria-hidden={onHero && !open ? true : undefined}>
-            <span className="hd-cta-l">Trouver mon lieu de vie <span className="arrow">→</span></span>
+          <Link href={href("match")} className="hd-cta">
+            <span className="hd-cta-l">Démarrer ma recherche <span className="arrow">→</span></span>
           </Link>
 
           <button className="hd-cell hd-menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
@@ -148,10 +148,8 @@ export function Header() {
           ))}
         </nav>
         <div className="menu-foot">
-          <Link href={href("match")} className="btn" style={{ justifySelf: "start" }}>Trouver mon lieu de vie <span className="arrow">→</span></Link>
-          <div className="annot-row mono" style={{ color: "#a7aa9f" }}>
-            <span>FR · <span style={{ opacity: 0.5 }}>EN · DE en préparation</span></span>
-          </div>
+          <Link href={href("match")} className="btn" style={{ justifySelf: "start" }}>Démarrer ma recherche <span className="arrow">→</span></Link>
+          <ul className="menu-extra mono">{menuExtra.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
         </div>
       </div>
     </>

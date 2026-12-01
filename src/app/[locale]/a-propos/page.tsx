@@ -5,7 +5,7 @@ import { href } from "@/i18n/config";
 import { pageMeta } from "@/lib/seo";
 import { team, TEAM_IS_PLACEHOLDER } from "@/content/team";
 
-if (TEAM_IS_PLACEHOLDER && process.env.NODE_ENV === "production") console.warn("[BATY] Équipe fictive sur /a-propos — remplacer src/content/team.ts avant la mise en ligne.");
+/** Trust rule (audit 1.12.2026): never publish people who do not exist. The team section renders only with real members. */
 
 export const metadata = pageMeta({ title: "À propos de BATY : intelligence résidentielle à Genève", description: "BATY est une société genevoise de conseil immobilier côté acheteur et d'intelligence résidentielle. Nos principes : indépendance, transparence, précision.", path: "/fr/a-propos" });
 
@@ -26,11 +26,11 @@ export default function Page() {
           <div className="stack" style={{ ["--stack" as string]: "2.5rem" }}>
             <div className="lead prose stack"><p>Nous sommes partis d&apos;un constat simple : les annonces décrivent des surfaces, des pièces et des prix, rarement la vie qu&apos;un lieu rend possible. Pourtant, le silence d&apos;une chambre, la lumière d&apos;un séjour ou vingt minutes de trajet en moins pèsent chaque jour.</p><p>BATY rend ces dimensions visibles, compréhensibles et comparables — pour que chacun puisse choisir en connaissance de cause.</p></div>
             <div className="cards-2">{principles.map(([t, d], i) => <div key={t} className="card"><p className="mono muted">0{i + 1}</p><h2 className="h3">{t}</h2><p className="muted">{d}</p></div>)}</div>
-            <div className="card"><p className="mono muted">Perspective — BATY Homes</p><p className="muted">À terme, nous souhaitons concevoir des logements avec des partenaires architectes et constructeurs autour d&apos;objectifs de qualité de vie mesurables. Il s&apos;agit d&apos;une orientation de développement, pas d&apos;une offre actuelle.</p></div>
             <div className="row"><Link href={href("contact")} className="btn">Prendre rendez-vous <span className="arrow">→</span></Link></div>
           </div>
         </div>
       </section>
+      {!TEAM_IS_PLACEHOLDER && (
       <section className="section env-paper" aria-labelledby="team-title">
         <div className="wrap">
           <p className="chapter" data-reveal=""><b>A</b><span className="ch-dot">·</span>L&apos;équipe</p>
@@ -49,6 +49,7 @@ export default function Page() {
           </ul>
         </div>
       </section>
+      )}
     </>
   );
 }

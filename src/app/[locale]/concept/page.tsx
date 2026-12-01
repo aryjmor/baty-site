@@ -5,20 +5,16 @@ import { Signature } from "@/components/Signature";
 import { dimensions } from "@/content/dimensions";
 import { href } from "@/i18n/config";
 import { pageMeta } from "@/lib/seo";
+import { services } from "@/content/services";
 
-export const metadata = pageMeta({ title: "Le concept : l'immobilier à la mesure de votre vie", description: "Silence, lumière, nature, temps, confort : cinq dimensions pour choisir un bien selon la vie qu'il permet, et quatre façons de travailler avec BATY.", path: "/fr/concept" });
+export const metadata = pageMeta({ title: "Notre approche : l'immobilier à la mesure de votre vie", description: "Silence, lumière, nature, temps, confort : comment BATY choisit un bien selon la vie qu'il permet, et trois façons de travailler avec nous à Genève.", path: "/fr/concept" });
 
-const units = [
-  { n: "01", name: "BATY Intelligence", text: "Une lecture claire de n'importe quelle adresse suisse, à partir de données publiques officielles.", href: href("intelligence"), status: "Disponible", live: true },
-  { n: "02", name: "BATY Advisory", text: "Un conseil indépendant côté acquéreur, de la définition du projet jusqu'à l'acte.", href: href("advisory"), status: "Disponible", live: true },
-  { n: "03", name: "BATY Collection", text: "Une sélection éditoriale de lieux remarquables, chacun expliqué par sa méthode.", href: href("collection"), status: "En constitution", live: true },
-  { n: "04", name: "BATY Homes", text: "Des logements conçus avec des partenaires architectes et constructeurs autour d'objectifs de qualité de vie mesurables.", href: null, status: "Perspective — pas encore une offre", live: false },
-];
+const units = services.map((x, i) => ({ n: `0${i + 1}`, name: `BATY ${x.label}`, text: `${x.situation} ${x.promise}`, href: `${href("services")}#${x.id}`, status: x.price, live: true }));
 
 export default function Page() {
   return (
     <>
-      <PageHero chapter="01 Le concept" title={<>L&apos;immobilier, <span className="accent">à la mesure</span> de votre vie.</>} lead="Un bien n'est pas seulement un actif financier. C'est l'endroit où vous passerez des milliers de jours." crumbs={[{ name: "Le concept", path: "/fr/concept" }]} />
+      <PageHero chapter="01 Notre approche" title={<>L&apos;immobilier, <span className="accent">à la mesure</span> de votre vie.</>} lead="Un bien n'est pas seulement un actif financier. C'est l'endroit où vous passerez des milliers de jours." crumbs={[{ name: "Notre approche", path: "/fr/concept" }]} />
       <section className="section env-limestone">
         <div className="wrap page-grid">
           <Img k="interiorWide" className="page-aside" sizes="(min-width: 1100px) 30vw, 92vw" caption />
@@ -41,7 +37,7 @@ export default function Page() {
       <section className="section dark" aria-labelledby="offres-title">
         <div className="wrap">
           <p className="chapter"><b>B</b><span className="ch-dot">·</span>Les offres</p>
-          <h2 id="offres-title" className="h2 offers-title">Quatre façons de <span className="accent">travailler avec BATY.</span></h2>
+          <h2 id="offres-title" className="h2 offers-title">Trois façons de <span className="accent">travailler avec BATY.</span></h2>
           <ul className="offers">
             {units.map((u) => {
               const body = (

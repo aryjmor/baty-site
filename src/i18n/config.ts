@@ -17,6 +17,7 @@ export const isPublished = (l: Locale) => publishedLocales.includes(l);
 export const routes = {
   home: { fr: "", en: "", de: "" },
   concept: { fr: "concept", en: "concept", de: "konzept" },
+  services: { fr: "services", en: "services", de: "leistungen" },
   analysis: { fr: "analyse-adresse", en: "address-analysis", de: "adressanalyse" },
   match: { fr: "recherche-immobiliere", en: "property-search", de: "immobiliensuche" },
   collection: { fr: "collection", en: "collection", de: "kollektion" },

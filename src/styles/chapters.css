@@ -846,3 +846,35 @@ a.offer-row:hover .offer-arrow { transform: translateX(0.4rem); }
 
 .gm-wrap { display: grid; justify-items: center; width: 100%; min-width: 0; }
 .gm-ph { background: color-mix(in oklch, currentColor 6%, transparent); }
+
+/* ── Nos services (three paths) ─────────────────────────────── */
+.svc-q { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.svc-q li { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 300; color: var(--forest); }
+.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.svc { display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 1.25rem; padding: clamp(1.5rem, 2.5vw, 2.25rem); background: var(--stone); border-radius: var(--radius); }
+.svc.dark { background: var(--carbon); color: #ece9e1; }
+.svc-k { display: flex; gap: 0.6rem; color: var(--forest); }
+.svc-k span { color: var(--muted); }
+.svc.dark .svc-k { color: #c9d3c3; }
+.svc-h { font-size: clamp(1.9rem, 1.2rem + 1.8vw, 2.9rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
+.svc-p { font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
+.svc-list { display: grid; align-content: start; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.svc-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.95rem; }
+.svc-list li { padding-left: 1.1rem; position: relative; }
+.svc-list li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.45rem; border-top: 1px solid currentColor; opacity: 0.6; }
+.svc-limits ul { color: var(--muted); }
+.svc-foot { display: grid; gap: 0.6rem; justify-items: start; border-top: 1px solid var(--line-strong); padding-top: 1.25rem; }
+.svc-price { font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem); letter-spacing: -0.03em; }
+.svc-foot .btn { margin-top: 0.5rem; }
+.svc-pos { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+.svc-pos .h2 { max-width: 22ch; }
+.svc-faq { display: grid; gap: 1.75rem; margin: 0; }
+.svc-faq div { display: grid; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.svc-faq dd { margin: 0; max-width: 46rem; }
+@media (min-width: 1000px) { .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .svc-faq { grid-template-columns: 1fr 1fr; column-gap: var(--gap); } }
+
+.hero2-sig { color: color-mix(in oklch, var(--paper) 78%, transparent); text-transform: none; letter-spacing: 0.02em; }
+.hero2-lead strong { font-weight: 500; color: var(--paper); }
+
+.conv-pos { font-size: clamp(2.4rem, 1rem + 4.6vw, 6.25rem); max-width: 17ch; line-height: 0.98; }
+.conv-sig { text-transform: none; letter-spacing: 0.02em; color: color-mix(in oklch, var(--paper) 70%, transparent); }

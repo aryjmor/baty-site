@@ -13,7 +13,7 @@ export function Footer() {
           <div className="stack" style={{ ["--stack" as string]: "1.25rem", maxWidth: "26rem" }}>
             <p className="lead">L’immobilier, à la mesure de votre vie.</p>
             <p className="footer-intro">Conseil immobilier indépendant côté acquéreur et intelligence résidentielle, depuis Genève et la Suisse romande.</p>
-            <Link href={href("match")} className="btn">Trouver mon lieu de vie <span className="arrow">→</span></Link>
+            <Link href={href("match")} className="btn">Démarrer ma recherche <span className="arrow">→</span></Link>
           </div>
           <div><h2>Services</h2><ul>{footerNav.services.map((l) => <li key={l.href}><Link className="flink" href={l.href}>{l.label}</Link></li>)}</ul></div>
           <div><h2>Explorer</h2><ul>{footerNav.explore.map((l) => <li key={l.href}><Link className="flink" href={l.href}>{l.label}</Link></li>)}</ul></div>
@@ -25,7 +25,6 @@ export function Footer() {
         </div>
         <div className="footer-bottom mono muted">
           <span>{site.legal.address} · <a className="link" href={`mailto:${site.legal.email}`} style={{ textTransform: "none" }}>{site.legal.email}</a></span>
-          <span>Langue : FR <span style={{ opacity: 0.5 }}>· EN · DE en préparation</span></span>
           <span>© {new Date().getFullYear()} BATY</span>
           <a className="link" href="https://freshmilk.ch/" rel="noopener">Création site web Freshmilk</a>
         </div>

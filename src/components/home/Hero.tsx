@@ -20,15 +20,16 @@ export function Hero() {
       </div>
 
       <div className="wrap hero2-inner">
+        <p className="hero2-sig mono hero-in" style={{ ["--d" as string]: "0.2s" }} lang="en">We measure what makes a place worth living in.</p>
         <h1 id="hero-title" className="hero2-title">
-          <span className="hl"><span style={{ ["--d" as string]: "0.35s" }}>Nous mesurons</span></span>{" "}
-          <span className="hl"><span style={{ ["--d" as string]: "0.43s" }}>la qualité</span></span>{" "}
-          <span className="hl"><span style={{ ["--d" as string]: "0.51s" }} className="accent">d’un lieu de vie.</span></span>
+          <span className="hl"><span style={{ ["--d" as string]: "0.35s" }}>Nous trouvons</span></span>{" "}
+          <span className="hl"><span style={{ ["--d" as string]: "0.43s" }} className="accent">les lieux qui</span></span>{" "}
+          <span className="hl"><span style={{ ["--d" as string]: "0.51s" }} className="accent">vous ressemblent.</span></span>
         </h1>
         <div className="hero2-foot hero-in" style={{ ["--d" as string]: "0.9s" }}>
-          <p className="hero2-lead">BATY analyse les lieux au-delà des mètres carrés pour vous aider à trouver un bien réellement adapté à votre vie.</p>
+          <p className="hero2-lead"><strong>Votre conseiller immobilier indépendant à Genève.</strong> Nous recherchons, analysons et sélectionnons les biens qui correspondent réellement à votre mode de vie.</p>
           <div className="hero2-actions">
-            <Link href={href("match")} className="btn">Trouver mon lieu de vie <span className="arrow">→</span></Link>
+            <Link href={href("match")} className="btn">Démarrer ma recherche <span className="arrow">→</span></Link>
             <Link href={href("analysis")} className="btn btn-ghost hero2-second">Analyser une adresse</Link>
           </div>
         </div>

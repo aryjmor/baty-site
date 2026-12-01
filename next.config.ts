@@ -26,7 +26,7 @@ const config: NextConfig = {
           return [{ source: "/:path*", headers: securityHeaders }];
         },
         async redirects() {
-          return [{ source: "/", destination: "/fr", permanent: false }];
+          return [{ source: "/", destination: "/fr", permanent: true }];
         },
       }),
 };
