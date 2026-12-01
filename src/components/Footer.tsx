@@ -24,7 +24,7 @@ export function Footer() {
           <Signature values={{ silence: 78, light: 66, nature: 88, time: 58, comfort: 72 }} labels="names" title="Profil BATY" />
         </div>
         <div className="footer-bottom mono muted">
-          <span>Genève, Suisse · <a className="link" href={`mailto:${site.legal.email}`} style={{ textTransform: "none" }}>{site.legal.email}</a></span>
+          <span>{site.legal.address} · <a className="link" href={`mailto:${site.legal.email}`} style={{ textTransform: "none" }}>{site.legal.email}</a></span>
           <span>Langue : FR <span style={{ opacity: 0.5 }}>· EN · DE en préparation</span></span>
           <span>© {new Date().getFullYear()} BATY</span>
           <a className="link" href="https://freshmilk.ch/" rel="noopener">Création site web Freshmilk</a>

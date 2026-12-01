@@ -28,6 +28,7 @@ export const orgJsonLd = {
   url: site.url,
   slogan: "Real estate, designed around life.",
   email: site.legal.email,
+  address: { "@type": "PostalAddress", streetAddress: site.legal.street, postalCode: site.legal.postalCode, addressLocality: site.legal.city, addressCountry: "CH" },
   contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: site.legal.email, availableLanguage: ["fr", "en"] },
   description: "Conseil immobilier indépendant côté acquéreur et intelligence résidentielle en Suisse romande : BATY évalue les lieux selon la qualité de vie qu'ils offrent — silence, lumière, nature, temps et confort.",
   areaServed: [{ "@type": "City", name: "Genève" }, { "@type": "AdministrativeArea", name: "Canton de Genève" }, { "@type": "AdministrativeArea", name: "Canton de Vaud" }],
