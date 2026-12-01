@@ -20,7 +20,6 @@ export function Hero() {
       </div>
 
       <div className="wrap hero2-inner">
-        <p className="hero2-sig mono hero-in" style={{ ["--d" as string]: "0.2s" }} lang="en">We measure what makes a place worth living in.</p>
         <h1 id="hero-title" className="hero2-title">
           <span className="hl"><span style={{ ["--d" as string]: "0.1s" }}>Nous trouvons</span></span>{" "}
           <span className="hl"><span style={{ ["--d" as string]: "0.16s" }} className="accent">les lieux qui</span></span>{" "}
