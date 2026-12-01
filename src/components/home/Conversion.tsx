@@ -16,7 +16,7 @@ export function Conversion() {
         <p className="lead" data-reveal="">Parlez-nous de la vie que vous aimeriez mener. Nous vous aiderons à identifier les lieux qui lui correspondent.</p>
         <div className="row" data-reveal="">
           <Link href={href("match")} className="btn">Trouver mon lieu de vie <span className="arrow">→</span></Link>
-          <Link href={href("contact")} className="btn btn-ghost">Parler à BATY</Link>
+          <Link href={href("contact")} className="btn btn-ghost">Prendre rendez-vous</Link>
         </div>
       </div>
     </section>

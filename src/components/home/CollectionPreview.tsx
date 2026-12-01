@@ -27,9 +27,9 @@ export function PropertyCard({ p, i, sizes }: { p: (typeof properties)[number]; 
 /** Editorial entry: large asymmetric photograph, lifestyle promise, the reason BATY looks at it. */
 function Entry({ p, i }: { p: (typeof properties)[number]; i: number }) {
   return (
-    <article className={`centry${i % 2 ? " is-flip" : ""}`}>
+    <article className="centry">
       <Link href={href("collection", "fr", p.slug)} className="centry-img" aria-label={p.name}>
-        <Img k={p.hero} sizes="(min-width: 1000px) 58vw, 100vw" ratio={i % 2 ? "4 / 5" : "5 / 4"} />
+        <Img k={p.hero} sizes="(min-width: 1000px) 58vw, 100vw" ratio="4 / 3" />
       </Link>
       <div className="centry-text">
         <p className="mono centry-ref">{p.ref.replace("PROFIL", "COLLECTION")}</p>

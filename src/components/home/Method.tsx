@@ -35,7 +35,7 @@ export function Method() {
             <p className="lead muted">Nous ne représentons pas le vendeur. Notre travail est de vous aider à décider, puis à acheter dans de bonnes conditions.</p>
             <div className="row">
               <Link href={href("advisory")} className="btn">Découvrir BATY Advisory <span className="arrow">→</span></Link>
-              <Link href={href("contact")} className="btn btn-ghost">Parler à BATY</Link>
+              <Link href={href("contact")} className="btn btn-ghost">Prendre rendez-vous</Link>
             </div>
           </div>
         </div>

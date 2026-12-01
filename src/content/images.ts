@@ -75,7 +75,7 @@ export const images = {
 export type ImageKey = keyof typeof images;
 
 /** Interim upscaled versions (Lanczos3, see scripts/upscale.mjs) for full-bleed and large formats. */
-const HD = new Set(["path6","villaWide","lakeWide","duskWide","pathWide","interiorWide","stoneWide","dusk1","villa2","lake4","interior6","path2","path4","lake2","dusk2","dusk4","stone5","interior1","lake5","path1","stone2","interior4","interior5","stone4","villa1"]);
+const HD = new Set(["path6","villaWide","lakeWide","duskWide","pathWide","interiorWide","stoneWide","dusk1","villa2","lake4","interior6","path2","path4","lake2","dusk2","dusk4","stone5","interior1","lake5","path1","stone2","interior4","interior5","stone4","villa1","lake6"]);
 export function large(k: ImageKey): BatyImage {
   const i = images[k];
   if (!HD.has(k)) return i;

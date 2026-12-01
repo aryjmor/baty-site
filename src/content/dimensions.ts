@@ -28,7 +28,7 @@ export const dimensions: DimensionContent[] = [
     id: "light", n: "02", name: "Lumière", question: "Comment commencerez-vous vos journées ?",
     body: "Orientation, dégagement, saison : la même surface n'offre pas la même vie selon qu'elle regarde le sud-ouest ou un mur voisin. Nous lisons le potentiel d'ensoleillement des façades et la course du soleil de décembre à juin.",
     measure: "Rayonnement annuel des façades (kWh/m²·an), orientation des pièces de vie, ombres portées à vérifier sur place.",
-    annotation: "LUMIÈRE / SUD-OUEST", example: { value: "SO", unit: "orientation", caption: "Séjour, lumière d'après-midi" },
+    annotation: "LUMIÈRE / SUD-OUEST", example: { value: "Sud-Ouest", unit: "orientation", caption: "Séjour, lumière d'après-midi" },
     distinction: "Le potentiel solaire d'un bâtiment ne garantit pas la lumière d'un étage donné.", image: "interior1", sources: "OFEN — Potentiel solaire des façades",
   },
   {

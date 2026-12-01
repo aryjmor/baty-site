@@ -65,7 +65,7 @@ export default function Page() {
           <div className="cx-hero-foot">
             <p className="lead">BATY Advisory vous accompagne dans la recherche et l&apos;achat de votre résidence à Genève et en Suisse romande, en partant de la vie que vous souhaitez mener.</p>
             <div className="row">
-              <Link href="#premier-entretien" className="btn">Parler à BATY <span className="arrow">→</span></Link>
+              <Link href="#premier-entretien" className="btn">Prendre rendez-vous <span className="arrow">→</span></Link>
               <Link href={href("match")} className="btn btn-ghost">Commencer par le Lifestyle Match</Link>
             </div>
           </div>

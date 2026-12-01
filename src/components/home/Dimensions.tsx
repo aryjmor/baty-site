@@ -39,15 +39,18 @@ export function Dimensions() {
                   <h3 id={`dq-${d.id}`} className="spread-q" data-reveal="">{d.question}</h3>
                   <p className="prose" data-reveal="">{d.body}</p>
                   <div className="spread-fact" data-reveal="">
-                    <span className="spread-v num">{d.example.value}</span>
+                    <span className={`spread-v num${/^[0-9]/.test(d.example.value) ? "" : " is-word"}`}>{d.example.value}</span>
                     <span className="mono muted">{d.example.unit}<br />{d.example.caption}</span>
                   </div>
                   <div className="spread-diag" data-reveal=""><DimensionDiagram id={d.id} /></div>
-                  <dl className="spread-meta">
+                  <details className="spread-more">
+                    <summary className="mono">Détails de la mesure <span aria-hidden="true">+</span></summary>
+                    <dl className="spread-meta">
                     <div><dt className="mono muted">Ce que nous mesurons</dt><dd className="small">{d.measure}</dd></div>
                     <div><dt className="mono muted">À distinguer</dt><dd className="small">{d.distinction}</dd></div>
                     <div><dt className="mono muted">Sources</dt><dd className="small">{d.sources}</dd></div>
-                  </dl>
+                    </dl>
+                  </details>
                   <div className="spread-sig" aria-hidden="true">
                     <Signature values={DEMO} revealed={i + 1} active={d.id} />
                     <span className="mono muted">Profil BATY · {i + 1}/5</span>

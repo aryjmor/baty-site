@@ -52,7 +52,7 @@ export const properties: Property[] = [
     promise: "Retrouver l'espace et la lumière.",
     why: "Un appartement où la lumière du matin, la rive et la gare tiennent dans le même quotidien. La question décisive : le silence des chambres côté rue.",
     highlights: ["Lumière du matin sur toutes les pièces de vie", "Rive accessible à pied", "Gare régionale à proximité"],
-    hero: "lake4", gallery: ["interiorWide", "interior6", "lake1", "path4"],
+    hero: "lake6", gallery: ["interiorWide", "interior6", "lake1", "path4"],
     overview: "Un dernier étage aux larges baies, pensé pour la lumière de l'est et du sud. La terrasse prolonge le séjour vers le lac.",
     context: "Commune lacustre bien desservie par le rail. La proximité de l'axe routier se ressent sur la façade nord : l'organisation des chambres est déterminante.",
     considerations: ["Mesurer le bruit dans les chambres côté rue", "Examiner les charges et le fonds de rénovation de la PPE", "Lire les procès-verbaux des dernières assemblées"],
