@@ -147,7 +147,7 @@
 .an-input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem); letter-spacing: -0.02em; padding: 0.5rem 0; }
 .an-input::placeholder { color: color-mix(in oklab, var(--fg) 35%, transparent); }
 .an-state { min-width: 6rem; text-align: right; }
-.an-list { position: absolute; z-index: 5; top: calc(100% - 0.25rem); left: 0; right: 0; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35); }
+.an-list { position: relative; z-index: 5; margin-top: 0.5rem; list-style: none; padding: 0; max-height: 22rem; overflow-y: auto; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35); }
 .dark .an-list { background: var(--night-2); }
 .an-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; cursor: pointer; border-top: 1px solid var(--line); }
 .an-list li:first-child { border-top: 0; }
