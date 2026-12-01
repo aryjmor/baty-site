@@ -21,7 +21,7 @@ export default function Page() {
             </ul>
             <div className="annot" style={{ marginTop: "2rem" }}>{!site.legal.company.startsWith("[") && <span>{site.legal.company}</span>}<span>{site.legal.address}</span><a className="link" href={`mailto:${site.legal.email}`} style={{ textTransform: "none" }}>{site.legal.email}</a><span>{site.geo.label} · {site.geo.coords}</span></div>
           </aside>
-          <LeadForm full source="contact" event="consultation_requested" submitLabel="Envoyer mon message" messageLabel="Votre message" />
+          <LeadForm source="contact" event="consultation_requested" submitLabel="Envoyer mon message" messageLabel="Votre message" />
         </div>
       </section>
     </>

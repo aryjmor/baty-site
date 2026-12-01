@@ -13,6 +13,62 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "acheter-geneve-etranger-lex-koller",
+    title: "Acheter à Genève quand on n'est pas Suisse : ce que dit la Lex Koller",
+    dek: "Permis C, permis B, frontalier, non-résident : les règles d'achat d'un logement en Suisse dépendent moins de la nationalité que du domicile. Les repères essentiels, avant d'aller plus loin.",
+    date: "2026-12-01", readingMin: 6, image: "villa2",
+    body: [
+      { p: "En Suisse, l'achat d'un logement par des personnes étrangères est encadré par une loi fédérale : la loi sur l'acquisition d'immeubles par des personnes à l'étranger (LFAIE), plus connue sous le nom de Lex Koller. Son principe est simple à énoncer et plus subtil à appliquer : ce qui compte d'abord, c'est le domicile effectif en Suisse, puis le titre de séjour et la nationalité." },
+      { h: "Ceux qui achètent comme un Suisse" },
+      { p: "Les ressortissants d'un État de l'Union européenne ou de l'AELE domiciliés en Suisse, ainsi que les titulaires d'un permis C (autorisation d'établissement), ne sont pas considérés comme des « personnes à l'étranger ». Ils peuvent acheter un logement aux mêmes conditions qu'un ressortissant suisse." },
+      { h: "Permis B d'un pays tiers : la résidence principale" },
+      { p: "Selon les règles en vigueur, une personne domiciliée en Suisse avec une autorisation de séjour valable (généralement un permis B) peut acheter sans autorisation le logement qui sera sa résidence principale. Elle doit l'occuper elle-même ; un achat pour louer n'entre pas dans ce cadre." },
+      { h: "Frontaliers et non-résidents" },
+      { ul: [
+        "Un frontalier ressortissant de l'UE ou de l'AELE (permis G) peut acquérir sans autorisation une résidence secondaire dans la région de son lieu de travail.",
+        "Pour les non-résidents, l'achat d'une résidence secondaire n'est possible que dans certaines régions et sous conditions. Dans certains cantons, dont Genève, ces ventes à des personnes à l'étranger ne sont pas possibles.",
+        "Les locaux professionnels servant d'établissement stable obéissent à d'autres règles.",
+      ] },
+      { h: "Une loi en cours de révision" },
+      { p: "Le Conseil fédéral a mis en consultation au printemps 2026 un durcissement de la Lex Koller. Parmi les mesures proposées figure une obligation d'autorisation pour l'achat d'une résidence principale par des ressortissants de pays tiers titulaires d'un permis B. Ces mesures n'étaient pas en vigueur au moment de la rédaction de cet article : avant toute démarche, vérifiez l'état de la loi auprès des autorités ou d'un notaire." },
+      { h: "Ce que BATY vérifie avec vous" },
+      { p: "Avant de chercher, nous clarifions votre situation : domicile, titre de séjour, projet d'occupation et calendrier. Les questions juridiques relèvent d'un notaire ou d'un avocat ; notre rôle est de vous éviter de vous attacher à un bien que vous ne pourriez pas acheter, et de bâtir votre recherche sur une base solide." },
+    ],
+    sources: [
+      { label: "ch.ch — Achat d'un bien immobilier par des étrangers", url: "https://www.ch.ch/fr/achat-immobilier-etrangers" },
+      { label: "État de Genève — Acquisition de biens immobiliers par des personnes à l'étranger", url: "https://www.ge.ch/acquisition-biens-immobiliers-personnes-etranger" },
+      { label: "LFAIE, RS 211.412.41", url: "https://www.fedlex.admin.ch/eli/cc/1984/1148_1148_1148/fr" },
+    ],
+    related: [{ label: "BATY Advisory", href: "/fr/advisory" }, { label: "Prendre rendez-vous", href: "/fr/contact" }],
+  },
+  {
+    slug: "leman-express-carte-des-trajets",
+    title: "Léman Express : comment le train a redessiné la carte des trajets genevois",
+    dek: "Depuis décembre 2019, cinq nouvelles gares genevoises et un réseau régional transfrontalier ont changé ce que « proche » veut dire. Ce qu'il faut regarder avant d'acheter.",
+    date: "2026-12-01", readingMin: 5, image: "lakeWide",
+    body: [
+      { p: "Le 15 décembre 2019, le Léman Express a été mis en service. Ce réseau ferroviaire régional relie Genève à la Haute-Savoie, à l'Ain et au canton de Vaud, avec plusieurs lignes qui traversent la ville au lieu de s'y arrêter." },
+      { h: "Cinq nouvelles gares dans le canton" },
+      { p: "Lancy-Pont-Rouge, Lancy-Bachet, Genève-Champel, Genève-Eaux-Vives et Chêne-Bourg sont les cinq gares créées au cœur de l'agglomération. Entre Annemasse et Coppet, le cœur du réseau offre jusqu'à six trains par heure et par sens aux heures de pointe." },
+      { h: "Ce que cela change pour un acheteur" },
+      { ul: [
+        "La distance en kilomètres compte moins que la distance à pied jusqu'à une gare : deux adresses voisines peuvent avoir des temps de trajet très différents.",
+        "Les quartiers autour des nouvelles gares se transforment : logements, bureaux et commerces y ont été ou y seront construits, avec des années de chantier.",
+        "La proximité immédiate d'une ligne ferroviaire est un atout pour la mobilité et un point d'attention pour le bruit.",
+      ] },
+      { h: "Lire la qualité de desserte" },
+      { p: "L'Office fédéral du développement territorial (ARE) publie des niveaux de qualité de desserte par les transports publics, calculés à partir des horaires. Ils permettent de comparer objectivement deux adresses : fréquence des passages, type de transport, distance à l'arrêt." },
+      { h: "Comment BATY l'intègre" },
+      { p: "Pour chaque adresse, nous calculons les trajets porte-à-porte vers vos destinations réelles, aux heures où vous vous déplacez, et nous les croisons avec l'exposition au bruit des façades. Une gare à six minutes à pied ne vaut pas la même chose qu'une gare sous les fenêtres de la chambre." },
+    ],
+    sources: [
+      { label: "État de Genève — Léman Express, les nouvelles gares", url: "https://www.ge.ch/document/17032/telecharger" },
+      { label: "ARE — Niveaux de qualité de desserte par les transports publics", url: "https://www.are.admin.ch/dam/fr/sd-web/AZsFQRE7tiOY/oev-gueteklassen-berechnungsmethodikare.pdf" },
+      { label: "Léman Express — plan du réseau", url: "https://www.lemanexpress.com/" },
+    ],
+    related: [{ label: "Analyser une adresse", href: "/fr/analyse-adresse" }, { label: "La géographie de la vie", href: "/fr/geneve" }],
+  },
+  {
     slug: "cartes-du-bruit-logement",
     title: "Que révèlent les cartes du bruit sur votre futur logement ?",
     dek: "Les cartes nationales d'exposition au bruit sont publiques et précises. Encore faut-il savoir ce qu'elles mesurent — et ce qu'elles ne disent pas.",

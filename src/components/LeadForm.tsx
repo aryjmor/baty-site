@@ -27,11 +27,20 @@ export const SUBJECTS = [
   "Autre demande",
 ] as const;
 
+/** Subject pre-selected from where the form is shown. */
+const SUBJECT_BY_SOURCE: Record<LeadInput["source"], string> = {
+  lifestyle_match: "Trouver un bien à acheter",
+  address_analysis: "Analyse d'une adresse",
+  property_inquiry: "Question sur un bien de la collection",
+  consultation: "Accompagnement BATY Advisory",
+  contact: "",
+};
+
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "done"; reference: string } | { kind: "error"; message: string };
 
-export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma demande", messageLabel = "Ce que vous aimeriez nous dire (facultatif)", event = "advisory_lead_submitted", intro, full = false, defaultSubject = "" }: Props) {
+export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma demande", messageLabel = "Ce que vous aimeriez nous dire (facultatif)", event = "advisory_lead_submitted", intro, full = true, defaultSubject }: Props) {
   const id = useId();
-  const [values, setValues] = useState({ firstName: "", lastName: "", email: "", phone: "", subject: defaultSubject, contactPref: "email" as "email" | "phone", message: "", consent: false, company: "" });
+  const [values, setValues] = useState({ firstName: "", lastName: "", email: "", phone: "", subject: defaultSubject ?? SUBJECT_BY_SOURCE[source], contactPref: "email" as "email" | "phone", message: "", consent: false, company: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<State>({ kind: "idle" });
 

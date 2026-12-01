@@ -406,3 +406,11 @@ input[type="range"].range { -webkit-appearance: none; appearance: none; width: 1
 .table th, .table td { text-align: left; padding: 0.85rem 0.75rem 0.85rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .table th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
 .fade-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent); }
+
+/* Page transitions (React <ViewTransition>): the page settles in with a short fade and lift,
+   the header and footer stay put. Ignored by browsers without View Transitions support. */
+::view-transition-old(.page) { animation: vtOut 0.28s var(--ease-in-out) both; }
+::view-transition-new(.page) { animation: vtIn 0.6s var(--ease) 0.08s both; }
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

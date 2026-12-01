@@ -190,6 +190,11 @@ export function LifestyleMatch() {
             {profile.criteria.length > 0 && (
               <div className="card"><p className="mono muted">Critères de recherche proposés</p><ul className="stack" style={{ ["--stack" as string]: "0.4rem" }}>{profile.criteria.map((c) => <li key={c}>— {c}</li>)}</ul></div>
             )}
+            {profile.unknownPlaces.length > 0 && (
+              <p className="notice">
+                {profile.unknownPlaces.join(", ")} : BATY ne publie pas encore de lecture de secteur pour {profile.unknownPlaces.length > 1 ? "ces lieux" : "ce lieu"}. Nos analyses couvrent aujourd&apos;hui Genève et l&apos;arc lémanique vaudois ; un conseiller peut toutefois étudier votre recherche.
+              </p>
+            )}
             {profile.areas.length > 0 && (
               <div className="card">
                 <p className="mono muted">Pistes de secteurs à explorer — repères éditoriaux, pas un classement</p>

@@ -85,9 +85,16 @@
 .dims-metric-v { font-size: clamp(4rem, 2rem + 6vw, 7.5rem); line-height: 0.8; letter-spacing: -0.05em; font-weight: 400; color: var(--forest); }
 .dims-diag { color: var(--forest); max-width: 22rem; }
 .dim-diagram { width: 100%; height: auto; overflow: visible; }
-.dim-diagram path, .dim-diagram rect, .dim-diagram circle, .dim-diagram ellipse { vector-effect: non-scaling-stroke; stroke-dasharray: 600; animation: dash 1.6s var(--ease) both; }
+.dim-diagram path, .dim-diagram rect, .dim-diagram circle, .dim-diagram ellipse { vector-effect: non-scaling-stroke; }
+@media (prefers-reduced-motion: no-preference) {
+/* Hairline pictograms draw themselves as they scroll into view (dotted strokes keep their dots). */
+.js .dim-diagram :is(path, circle, ellipse):not([stroke-dasharray]):not([fill="currentColor"]) { stroke-dasharray: 600; animation: dash 1.6s var(--ease) both; }
+@supports (animation-timeline: view()) {
+  .js .dim-diagram :is(path, circle, ellipse):not([stroke-dasharray]):not([fill="currentColor"]) { animation: dash linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+}
+}
 @keyframes dash { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
-.dg-t { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.04em; fill: var(--muted); stroke: none; }
+.dg-t { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.12em; fill: var(--muted); stroke: none; }
 .dims-meta { display: grid; gap: 1rem; }
 .dims-meta div { display: grid; gap: 0.25rem; }
 @media (min-width: 1100px) {
@@ -503,7 +510,21 @@ pre.summary { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0
 .spread-meta { display: grid; gap: 0.9rem; padding-bottom: 1rem; }
 .spread-meta div { display: grid; gap: 0.2rem; }
 .spread-sig { display: flex; align-items: end; gap: 1rem; color: var(--forest); }
-.spread-sig svg { width: 9rem; flex: none; }
+.spread-sig svg { width: 13rem; flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+/* Signature interaction: the BATY profile draws itself, dimension after dimension, as the reader scrolls. */
+.js .spread-sig .sig-contour { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sigDraw 1.6s var(--ease) 0.2s forwards; }
+.js .spread-sig :is(.sig-area, .sig-hatch, .sig-strata) { opacity: 0; animation: sigFill 1.2s var(--ease) 0.9s forwards; }
+.js .spread-sig .sig-dot.is-active { transform-box: fill-box; transform-origin: center; animation: sigPop 0.8s var(--ease) 1.3s both; }
+@supports (animation-timeline: view()) {
+  .js .spread-sig .sig-contour { animation: sigDraw linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+  .js .spread-sig :is(.sig-area, .sig-hatch, .sig-strata) { animation: sigFill linear both; animation-timeline: view(); animation-range: cover 30% cover 55%; }
+  .js .spread-sig .sig-dot.is-active { animation: sigPop linear both; animation-timeline: view(); animation-range: cover 40% cover 58%; }
+}
+}
+@keyframes sigDraw { to { stroke-dashoffset: 0; } }
+@keyframes sigFill { to { opacity: 1; } }
+@keyframes sigPop { from { transform: scale(0); } 70% { transform: scale(1.6); } to { transform: scale(1); } }
 /* per-dimension visual language */
 .spread-silence .spread-frame img { filter: saturate(0.6); }
 .spread-light .spread-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(in oklch 120deg, oklch(0.97 0.05 85 / 0.32), transparent 55%); mix-blend-mode: soft-light; pointer-events: none; }
@@ -575,6 +596,7 @@ pre.summary { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0
   .geo-intro { position: sticky; top: calc(var(--header-h) + 1.5rem); }
   .geo-map { justify-self: stretch; display: grid; justify-items: center; }
   .geo-map .gm { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - var(--header-h) - 5rem); }
+  .geo-map .gm-ph { height: calc(100svh - var(--header-h) - 5rem); max-height: 52rem; }
 }
 
 /* ───────── 06 Collection — editorial ───────── */
@@ -798,3 +820,6 @@ a.offer-row:hover .offer-arrow { transform: translateX(0.4rem); }
 .entry-v .arrow { transition: transform 0.4s var(--ease); }
 .entry-list a:hover .entry-v { color: var(--accent-2); }
 .entry-list a:hover .arrow { transform: translateX(4px); }
+
+.gm-wrap { display: grid; justify-items: center; width: 100%; min-width: 0; }
+.gm-ph { background: color-mix(in oklch, currentColor 6%, transparent); }

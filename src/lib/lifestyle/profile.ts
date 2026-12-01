@@ -63,6 +63,8 @@ export type LivingProfile = {
   criteria: string[];
   nextAction: { label: string; detail: string };
   areas: { name: string; why: string }[];
+  /** Typed places outside BATY coverage (no sector reading published yet). */
+  unknownPlaces: string[];
   completeness: number;
 };
 
@@ -134,14 +136,26 @@ export function buildProfile(a: MatchAnswers): LivingProfile {
         ? { label: "Échanger avec un conseiller BATY", detail: "Votre calendrier est court : un premier entretien permet de cadrer secteurs et critères sans attendre." }
         : { label: "Recevoir votre profil complet", detail: "Nous vous adressons votre profil et des pistes de secteurs, sans engagement." };
 
+  const normP = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  /** Places typed by the person that are neither a region chip nor a commune BATY documents. */
+  const unknownPlaces = a.places.filter((p) => p !== "Canton de Vaud" && !AREA_HINTS.some((h) => h.region === p || normP(h.name).includes(normP(p))));
   const areas = (() => {
     if (!dominant) return [];
     // Weight dimensions by rank so the person's top priorities decide, not the number of tags.
     const rankW = Object.fromEntries(ranked.map((d, i) => [d, norm[d] * (i === 0 ? 1.6 : i === 1 ? 1.2 : 0.7)])) as Record<Dimension, number>;
     const score = (h: (typeof AREA_HINTS)[number]) => h.tags.reduce((acc, t) => acc + rankW[t], 0) / Math.sqrt(h.tags.length);
+    const norm1 = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const isRegion = (p: string) => p === "Canton de Vaud" || AREA_HINTS.some((h) => h.region === p);
+    const named = AREA_HINTS.filter((h) => a.places.some((p) => !isRegion(p) && norm1(h.name).includes(norm1(p))));
     const wanted = new Set<Region>(a.places.flatMap((p) => (p === "Canton de Vaud" ? VAUD : AREA_HINTS.some((h) => h.region === p) ? [p as Region] : [])));
+    named.forEach((h) => wanted.add(h.region));
     const byScore = [...AREA_HINTS].sort((x, y) => score(y) - score(x));
-    const inRegion = wanted.size ? byScore.filter((h) => wanted.has(h.region)) : byScore;
+    // Only places the person typed and that BATY does not cover: suggest nothing rather than
+    // send them to Geneva by default (the profile then says which places are outside its coverage).
+    if (!wanted.size && unknownPlaces.length) {
+      return a.openToSuggestions ? byScore.slice(0, 2).map((h) => ({ name: h.name, why: `${h.why} Hors de vos lieux choisis, à considérer si votre recherche s'élargit.` })) : [];
+    }
+    const inRegion = wanted.size ? [...named, ...byScore.filter((h) => wanted.has(h.region) && !named.includes(h))] : byScore;
     const picks = inRegion.slice(0, 3).map((h) => ({ name: h.name, why: h.why }));
     // Open to suggestions: one place outside the chosen regions they may not have considered.
     if (wanted.size && a.openToSuggestions) {
@@ -152,7 +166,7 @@ export function buildProfile(a: MatchAnswers): LivingProfile {
   })();
 
   const answered = [a.project, a.places.length || a.openToSuggestions ? 1 : undefined, a.budgetMax || a.budgetUndisclosed ? 1 : undefined, total ? 1 : undefined, a.timing].filter(Boolean).length;
-  return { weights: norm, dominant, summary: summary.replace(/\s+/g, " ").trim(), criteria, nextAction, areas, completeness: Math.round((answered / 5) * 100) };
+  return { weights: norm, dominant, summary: summary.replace(/\s+/g, " ").trim(), criteria, nextAction, areas, unknownPlaces, completeness: Math.round((answered / 5) * 100) };
 }
 
 export const fmtChf = (n: number) => "CHF " + new Intl.NumberFormat("fr-CH").format(n).replace(/ |\s/g, "'");

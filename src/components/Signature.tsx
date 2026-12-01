@@ -68,7 +68,7 @@ export function Signature({ values, revealed = 5, labels = true, className, titl
       {known.length > 0 && [0.66, 0.33].map((k) => <path key={k} className="sig-strata" d={layer(k)} />)}
       <line className="sig-base" x1="0" x2="200" y1={BASE} y2={BASE} />
       {Array.from({ length: 21 }, (_, i) => <line key={i} className="sig-tick" x1={i * 10} x2={i * 10} y1={BASE} y2={BASE + (i % 5 === 0 ? 3 : 1.5)} />)}
-      {contour && <path className="sig-contour" d={contour} />}
+      {contour && <path className="sig-contour" d={contour} pathLength={1} />}
       {pts.map((p) => {
         const missing = p.shown && typeof p.v !== "number";
         return (

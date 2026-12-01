@@ -13,13 +13,6 @@ export function TryBaty() {
             <li><span className="mono">02</span>Nous croisons cinq sources officielles</li>
             <li><span className="mono">03</span>Vous recevez un Profil BATY, sans inscription</li>
           </ol>
-          <ul className="try-sources mono muted" data-reveal="">
-            <li><span className="tick" />swisstopo — adresses, altitude, hydrographie</li>
-            <li><span className="tick" />OFEV — sonBASE, bruit routier et ferroviaire</li>
-            <li><span className="tick" />OFEN — potentiel solaire des façades</li>
-            <li><span className="tick" />ARE / OFT — desserte en transports publics</li>
-            <li><span className="tick" />OFS — registre des bâtiments (RegBL)</li>
-          </ul>
           <p className="small muted" data-reveal="">Sans inscription. L&apos;adresse saisie n&apos;est ni conservée ni transmise à des outils de mesure d&apos;audience.</p>
         </div>
         <div className="try-tool" data-reveal="">

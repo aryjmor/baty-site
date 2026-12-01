@@ -120,11 +120,6 @@ export function AddressAnalyzer({ compact = false }: { compact?: boolean }) {
                 <span className="mono">Pas d&apos;adresse en tête ?</span>
                 <span>Voir une analyse d&apos;exemple complète <span className="arrow">→</span></span>
               </button>
-              <div className="an-ghost" aria-hidden="true">
-                {(["Silence", "Lumière", "Nature", "Temps", "Confort"] as const).map((n, i) => (
-                  <div key={n}><span className="mono">0{i + 1}</span><span>{n}</span><i /><span className="mono">— / 100</span></div>
-                ))}
-              </div>
             </div>
           )}
           {shownState === "empty" && <p className="small muted">Aucune adresse trouvée. Essayez avec le numéro, la rue et la localité.</p>}

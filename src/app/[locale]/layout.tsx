@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { notFound } from "next/navigation";
@@ -36,7 +37,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Script id="baty-bootstrap" strategy="beforeInteractive">{bootstrap}</Script>
         <a className="skip-link" href="#contenu">Aller au contenu</a>
         <Header />
-        <main id="contenu">{children}</main>
+        <ViewTransition default="page"><main id="contenu">{children}</main></ViewTransition>
         <Footer />
         <RevealObserver />
         <JsonLd data={orgJsonLd} />
