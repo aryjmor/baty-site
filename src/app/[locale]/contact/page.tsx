@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
+import { LeadForm } from "@/components/LeadForm";
+import { href } from "@/i18n/config";
+import { pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata = pageMeta({ title: "Contact : parler à un conseiller BATY à Genève", description: "Écrivez à BATY pour un projet d'achat, l'analyse d'un bien ou une première prise de contact. Un conseiller vous répond personnellement.", path: "/fr/contact" });
+
+export default function Page() {
+  return (
+    <>
+      <PageHero chapter="09 Contact" title={<>Parlez-nous de la vie <span className="accent">que vous aimeriez mener.</span></>} crumbs={[{ name: "Contact", path: "/fr/contact" }]} />
+      <section className="section env-limestone">
+        <div className="wrap page-grid">
+          <aside className="page-aside stack">
+            <p className="mono muted">Autres points d&apos;entrée</p>
+            <Link className="link" href={href("match")}>Je cherche où vivre → Lifestyle Match</Link>
+            <Link className="link" href={href("analysis")}>J&apos;ai identifié un bien → Analyser l&apos;adresse</Link>
+            <div className="annot" style={{ marginTop: "2rem" }}><span>{site.legal.company}</span><span>{site.legal.address}</span><a className="link" href={`mailto:${site.legal.email}`} style={{ textTransform: "none" }}>{site.legal.email}</a><span>{site.geo.label} · {site.geo.coords}</span></div>
+          </aside>
+          <LeadForm source="contact" event="consultation_requested" submitLabel="Envoyer mon message" messageLabel="Votre message" />
+        </div>
+      </section>
+    </>
+  );
+}
