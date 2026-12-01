@@ -10,9 +10,11 @@ const SOURCE_LABEL: Record<Lead["source"], string> = {
 };
 
 /** Human-readable summary stored with the lead for the advisory team. */
-export function summarize(input: Pick<Lead, "source" | "firstName" | "payload" | "message">): string {
+export function summarize(input: Pick<Lead, "source" | "firstName" | "payload" | "message" | "subject" | "contactPref">): string {
   const p = input.payload as Record<string, unknown>;
   const lines = [`Source : ${SOURCE_LABEL[input.source]}`];
+  if (input.subject) lines.push(`Sujet : ${input.subject}`);
+  if (input.contactPref) lines.push(`Préfère être contacté par : ${input.contactPref === "phone" ? "téléphone" : "e-mail"}`);
   if (typeof p.project === "string") lines.push(`Projet : ${p.project}`);
   if (Array.isArray(p.places) && p.places.length) lines.push(`Secteurs : ${(p.places as string[]).join(", ")}`);
   if (p.openToSuggestions) lines.push("Ouvert aux recommandations de secteurs");
@@ -28,8 +30,9 @@ export function summarize(input: Pick<Lead, "source" | "firstName" | "payload" |
 }
 
 function mail(lead: Lead) {
-  const subject = `Nouvelle demande BATY — ${SOURCE_LABEL[lead.source]} — ${lead.firstName}`;
-  const text = `${lead.summary}\n\nContact : ${lead.firstName} <${lead.email}>${lead.phone ? ` · ${lead.phone}` : ""}\nReçue le : ${new Date(lead.createdAt).toLocaleString("fr-CH", { timeZone: "Europe/Zurich" })}\nRéf. : ${lead.id.slice(0, 8).toUpperCase()}`;
+  const name = [lead.firstName, lead.lastName].filter(Boolean).join(" ");
+  const subject = `Nouvelle demande BATY — ${lead.subject || SOURCE_LABEL[lead.source]} — ${name}`;
+  const text = `${lead.summary}\n\nContact : ${name} <${lead.email}>${lead.phone ? ` · ${lead.phone}` : ""}\nReçue le : ${new Date(lead.createdAt).toLocaleString("fr-CH", { timeZone: "Europe/Zurich" })}\nRéf. : ${lead.id.slice(0, 8).toUpperCase()}`;
   return { subject, text };
 }
 

@@ -23,7 +23,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="wrap stack" style={{ ["--stack" as string]: "2rem" }}>
       <div className="admin-bar"><Link href="/admin" className="link">← Leads</Link><span className="mono muted">{l.id}</span></div>
-      <h1 className="h2">{l.firstName}</h1>
+      <h1 className="h2">{l.firstName} {l.lastName}</h1>
       <p><a className="link" href={`mailto:${l.email}`}>{l.email}</a>{l.phone ? ` · ${l.phone}` : ""} · <span className="mono">{new Date(l.createdAt).toLocaleString("fr-CH")}</span></p>
       <pre className="summary">{l.summary}</pre>
       <details><summary className="mono">Données structurées</summary><pre className="summary">{JSON.stringify(l.payload, null, 2)}</pre></details>

@@ -30,7 +30,7 @@ async function writeFile(leads: Lead[]) {
 }
 
 type Row = { id: string; created_at: string; source: Lead["source"]; first_name: string; email: string; phone: string | null; message: string | null; payload: Record<string, unknown>; status: Lead["status"]; summary: string; notes: Lead["notes"] };
-const fromRow = (r: Row): Lead => ({ id: r.id, createdAt: r.created_at, source: r.source, firstName: r.first_name, email: r.email, phone: r.phone ?? "", message: r.message ?? "", payload: r.payload, status: r.status, summary: r.summary, notes: r.notes ?? [] });
+const fromRow = (r: Row): Lead => ({ id: r.id, createdAt: r.created_at, source: r.source, firstName: r.first_name, lastName: String((r.payload as Record<string, unknown>)?.lastName ?? ""), subject: String((r.payload as Record<string, unknown>)?.subject ?? ""), email: r.email, phone: r.phone ?? "", message: r.message ?? "", payload: r.payload, status: r.status, summary: r.summary, notes: r.notes ?? [] });
 
 export function storageMode(): "supabase" | "file" | "none" {
   if (sb()) return "supabase";
@@ -49,7 +49,7 @@ export async function createLead(input: Omit<LeadInput, "consent" | "company">, 
     const r = await fetch(`${c.url}/leads`, {
       method: "POST",
       headers: sbHeaders(c.key),
-      body: JSON.stringify({ id: lead.id, source: lead.source, first_name: lead.firstName, email: lead.email, phone: lead.phone || null, message: lead.message || null, payload: lead.payload, status: lead.status, summary }),
+      body: JSON.stringify({ id: lead.id, source: lead.source, first_name: lead.firstName, email: lead.email, phone: lead.phone || null, message: lead.message || null, payload: { ...lead.payload, lastName: lead.lastName, subject: lead.subject, contactPref: lead.contactPref }, status: lead.status, summary }),
     });
     if (!r.ok) throw new Error(`Supabase insert failed: ${r.status}`);
     return lead;

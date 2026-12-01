@@ -15,11 +15,13 @@ export default function Page() {
         <div className="wrap page-grid">
           <aside className="page-aside stack">
             <p className="mono muted">Autres points d&apos;entrée</p>
-            <Link className="link" href={href("match")}>Je cherche où vivre → Lifestyle Match</Link>
-            <Link className="link" href={href("analysis")}>J&apos;ai identifié un bien → Analyser l&apos;adresse</Link>
-            <div className="annot" style={{ marginTop: "2rem" }}><span>{site.legal.company}</span><span>{site.legal.address}</span><a className="link" href={`mailto:${site.legal.email}`} style={{ textTransform: "none" }}>{site.legal.email}</a><span>{site.geo.label} · {site.geo.coords}</span></div>
+            <ul className="entry-list">
+              <li><Link href={href("match")}><span className="entry-k">Je cherche où vivre</span><span className="entry-v">Lifestyle Match <span className="arrow">→</span></span></Link></li>
+              <li><Link href={href("analysis")}><span className="entry-k">J&apos;ai identifié un bien</span><span className="entry-v">Analyser l&apos;adresse <span className="arrow">→</span></span></Link></li>
+            </ul>
+            <div className="annot" style={{ marginTop: "2rem" }}>{!site.legal.company.startsWith("[") && <span>{site.legal.company}</span>}<span>{site.legal.address}</span><a className="link" href={`mailto:${site.legal.email}`} style={{ textTransform: "none" }}>{site.legal.email}</a><span>{site.geo.label} · {site.geo.coords}</span></div>
           </aside>
-          <LeadForm source="contact" event="consultation_requested" submitLabel="Envoyer mon message" messageLabel="Votre message" />
+          <LeadForm full source="contact" event="consultation_requested" submitLabel="Envoyer mon message" messageLabel="Votre message" />
         </div>
       </section>
     </>

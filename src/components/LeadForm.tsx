@@ -12,33 +12,53 @@ type Props = {
   messageLabel?: string;
   event?: AnalyticsEvent;
   intro?: string;
+  /** Full contact form: adds the subject list and the preferred contact channel. */
+  full?: boolean;
+  /** Pre-selected subject (full form only). */
+  defaultSubject?: string;
 };
+
+export const SUBJECTS = [
+  "Trouver un bien à acheter",
+  "Accompagnement BATY Advisory",
+  "Analyse d'une adresse",
+  "Question sur un bien de la collection",
+  "Presse ou partenariat",
+  "Autre demande",
+] as const;
 
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "done"; reference: string } | { kind: "error"; message: string };
 
-export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma demande", messageLabel = "Ce que vous aimeriez nous dire (facultatif)", event = "advisory_lead_submitted", intro }: Props) {
+export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma demande", messageLabel = "Ce que vous aimeriez nous dire (facultatif)", event = "advisory_lead_submitted", intro, full = false, defaultSubject = "" }: Props) {
   const id = useId();
-  const [values, setValues] = useState({ firstName: "", email: "", phone: "", message: "", consent: false, company: "" });
+  const [values, setValues] = useState({ firstName: "", lastName: "", email: "", phone: "", subject: defaultSubject, contactPref: "email" as "email" | "phone", message: "", consent: false, company: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<State>({ kind: "idle" });
 
-  const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value;
     setValues((s) => ({ ...s, [k]: v }));
     if (errors[k]) setErrors((er) => ({ ...er, [k]: "" }));
   };
 
-  const validateField = (k: "firstName" | "email" | "phone") => {
+  const validateField = (k: "firstName" | "lastName" | "email" | "phone") => {
     const r = leadInput.shape[k].safeParse(values[k]);
     setErrors((er) => ({ ...er, [k]: r.success ? "" : (r.error.issues[0]?.message ?? "") }));
   };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const body = { ...values, source, payload };
+    const { contactPref, subject, ...rest } = values;
+    const body = { ...rest, source, payload, ...(full ? { subject, contactPref } : {}) };
     const parsed = leadInput.safeParse(body);
-    if (!parsed.success) {
-      setErrors(Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])));
+    const found: Record<string, string> = parsed.success ? {} : Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message]));
+    if (full && !subject) found.subject = "Merci de choisir un sujet.";
+    if (full && contactPref === "phone" && !values.phone) found.phone = "Indiquez un numéro pour être rappelé.";
+    if (Object.keys(found).length) {
+      setErrors(found);
+      const FIELD_ID: Record<string, string> = { firstName: "fn", lastName: "ln", email: "em", phone: "ph", subject: "sub" };
+      const first = FIELD_ID[Object.keys(found)[0] ?? ""];
+      if (first) document.getElementById(`${id}-${first}`)?.focus();
       return;
     }
     setState({ kind: "sending" });
@@ -72,23 +92,54 @@ export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma deman
       {intro && <p className="muted">{intro}</p>}
       <div className="lead-grid">
         <div className="field">
-          <label htmlFor={`${id}-fn`}>Prénom</label>
-          <input id={`${id}-fn`} className="input" autoComplete="given-name" value={values.firstName} onChange={set("firstName")} onBlur={() => validateField("firstName")} aria-invalid={!!errors.firstName} aria-describedby={errors.firstName ? `${id}-firstName-e` : undefined} required />
+          <label htmlFor={`${id}-fn`}>Prénom <span className="req" aria-hidden="true">*</span></label>
+          <input id={`${id}-fn`} className="input" autoComplete="given-name" value={values.firstName} onChange={set("firstName")} onBlur={() => values.firstName && validateField("firstName")} aria-invalid={!!errors.firstName} aria-describedby={errors.firstName ? `${id}-firstName-e` : undefined} required />
           {err("firstName")}
         </div>
         <div className="field">
-          <label htmlFor={`${id}-em`}>E-mail</label>
-          <input id={`${id}-em`} className="input" type="email" inputMode="email" autoComplete="email" value={values.email} onChange={set("email")} onBlur={() => values.email && validateField("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id}-email-e` : undefined} required />
+          <label htmlFor={`${id}-ln`}>Nom <span className="req" aria-hidden="true">*</span></label>
+          <input id={`${id}-ln`} className="input" autoComplete="family-name" value={values.lastName} onChange={set("lastName")} onBlur={() => values.lastName && validateField("lastName")} aria-invalid={!!errors.lastName} aria-describedby={errors.lastName ? `${id}-lastName-e` : undefined} required />
+          {err("lastName")}
+        </div>
+        <div className="field">
+          <label htmlFor={`${id}-em`}>E-mail <span className="req" aria-hidden="true">*</span></label>
+          <input id={`${id}-em`} className="input" type="email" inputMode="email" autoComplete="email" placeholder="nom@exemple.ch" value={values.email} onChange={set("email")} onBlur={() => values.email && validateField("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id}-email-e` : undefined} required />
           {err("email")}
         </div>
         <div className="field">
-          <label htmlFor={`${id}-ph`}>Téléphone <span className="muted">(facultatif)</span></label>
-          <input id={`${id}-ph`} className="input" type="tel" inputMode="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} onBlur={() => values.phone && validateField("phone")} aria-invalid={!!errors.phone} />
+          <label htmlFor={`${id}-ph`}>Téléphone {!(full && values.contactPref === "phone") && <span className="muted">(facultatif)</span>}</label>
+          <input id={`${id}-ph`} className="input" type="tel" inputMode="tel" autoComplete="tel" placeholder="+41 22 000 00 00" value={values.phone} onChange={set("phone")} onBlur={() => values.phone && validateField("phone")} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id}-phone-e` : undefined} />
           {err("phone")}
         </div>
+        {full && (
+          <>
+            <div className="field lead-wide">
+              <label htmlFor={`${id}-sub`}>Sujet <span className="req" aria-hidden="true">*</span></label>
+              <div className="select">
+                <select id={`${id}-sub`} className="input" value={values.subject} onChange={set("subject")} aria-invalid={!!errors.subject} aria-describedby={errors.subject ? `${id}-subject-e` : undefined} required>
+                  <option value="" disabled>Choisir un sujet</option>
+                  {SUBJECTS.map((x) => <option key={x} value={x}>{x}</option>)}
+                </select>
+              </div>
+              {err("subject")}
+            </div>
+            <fieldset className="field lead-wide lead-pref">
+              <legend className="label">Je préfère être contacté par</legend>
+              <div className="lead-pref-opts">
+                {([["email", "E-mail"], ["phone", "Téléphone"]] as const).map(([v, l]) => (
+                  <label key={v} className="pref">
+                    <input type="radio" name={`${id}-pref`} value={v} checked={values.contactPref === v} onChange={() => setValues((s) => ({ ...s, contactPref: v }))} />
+                    <span>{l}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
         <div className="field lead-wide">
           <label htmlFor={`${id}-msg`}>{messageLabel}</label>
-          <textarea id={`${id}-msg`} className="input" value={values.message} onChange={set("message")} maxLength={2000} />
+          <textarea id={`${id}-msg`} className="input" value={values.message} onChange={set("message")} maxLength={2000} placeholder={full ? "Votre projet, le secteur recherché, votre calendrier…" : undefined} />
+          {full && <p className="lead-count mono muted" aria-live="polite">{values.message.length} / 2000</p>}
         </div>
       </div>
       <div className="hp" aria-hidden="true">
@@ -105,7 +156,7 @@ export function LeadForm({ source, payload = {}, submitLabel = "Envoyer ma deman
         <button className="btn" type="submit" disabled={state.kind === "sending"}>
           {state.kind === "sending" ? "Envoi en cours…" : submitLabel} <span className="arrow">→</span>
         </button>
-        <span className="mono muted">Réponse personnelle, sans démarchage</span>
+        <span className="mono muted">* Champs obligatoires · Réponse personnelle, sans démarchage</span>
       </div>
     </form>
   );

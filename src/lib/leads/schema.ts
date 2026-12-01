@@ -17,6 +17,7 @@ export const LEAD_SOURCES = ["lifestyle_match", "address_analysis", "property_in
 export const leadInput = z.object({
   source: z.enum(LEAD_SOURCES),
   firstName: z.string().trim().min(1, "Merci d'indiquer votre prénom.").max(80),
+  lastName: z.string().trim().min(1, "Merci d'indiquer votre nom.").max(80),
   email: z.string().trim().email("Adresse e-mail invalide.").max(160),
   phone: z
     .string()
@@ -26,6 +27,9 @@ export const leadInput = z.object({
     .optional()
     .or(z.literal("")),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
+  /** Contact form only: what the request is about, and how the person prefers to be reached. */
+  subject: z.string().trim().max(80).optional().or(z.literal("")),
+  contactPref: z.enum(["email", "phone"]).optional(),
   consent: z.literal(true, { errorMap: () => ({ message: "Votre accord est nécessaire pour que nous puissions vous répondre." }) }),
   /** Structured context (Lifestyle Match answers, analysed address, property slug…). */
   payload: z.record(z.unknown()).default({}),

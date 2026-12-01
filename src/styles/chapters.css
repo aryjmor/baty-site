@@ -159,7 +159,21 @@
 
 /* Lead form */
 .lead-form { display: grid; gap: 1.25rem; }
-.lead-grid { display: grid; gap: 1rem; }
+.lead-grid { display: grid; gap: 1.1rem 1rem; }
+.req { color: var(--accent-2); }
+.select { position: relative; }
+.select::after { content: ""; position: absolute; right: 1.1rem; top: 50%; width: 0.45rem; height: 0.45rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; opacity: 0.7; }
+.select select { appearance: none; padding-right: 2.75rem; cursor: pointer; }
+.select select:invalid { color: var(--muted); }
+.lead-pref { border: 0; padding: 0; margin: 0; min-width: 0; }
+.lead-pref legend { padding: 0; margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted); }
+.lead-pref-opts { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.pref { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.25rem; padding: 0 1.2rem; border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; transition: border-color 0.3s, background-color 0.3s, color 0.3s; }
+.pref:hover { border-color: var(--fg); }
+.pref:has(input:checked) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pref input { accent-color: var(--accent-2); margin: 0; }
+.pref:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lead-count { justify-self: end; font-size: 0.75rem; }
 @media (min-width: 720px) { .lead-grid { grid-template-columns: 1fr 1fr; } .lead-wide { grid-column: 1 / -1; } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .lead-done { display: grid; gap: 0.75rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
@@ -770,3 +784,13 @@ a.offer-row:hover .offer-arrow { transform: translateX(0.4rem); }
 
 /* The text layer sits above the media layer: let clicks fall through to the pause control. */
 .hero2-inner a, .hero2-inner button, .hero2-inner p, .hero2-inner h1 { pointer-events: auto; }
+
+/* Contact — secondary entry points */
+.entry-list { list-style: none; margin: 0.75rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.entry-list li { border-bottom: 1px solid var(--line); }
+.entry-list a { display: grid; gap: 0.25rem; padding: 1rem 0; }
+.entry-k { font-size: 0.875rem; color: var(--muted); }
+.entry-v { font-size: 1.125rem; letter-spacing: -0.01em; display: inline-flex; gap: 0.5rem; align-items: baseline; transition: color 0.3s; }
+.entry-v .arrow { transition: transform 0.4s var(--ease); }
+.entry-list a:hover .entry-v { color: var(--accent-2); }
+.entry-list a:hover .arrow { transform: translateX(4px); }

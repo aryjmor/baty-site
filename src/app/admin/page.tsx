@@ -29,7 +29,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           {shown.map((l) => (
             <tr key={l.id}>
               <td className="mono">{new Date(l.createdAt).toLocaleString("fr-CH")}</td>
-              <td><Link className="link" href={`/admin/leads/${l.id}`}>{l.firstName}</Link></td>
+              <td><Link className="link" href={`/admin/leads/${l.id}`}>{l.firstName} {l.lastName}</Link></td>
               <td className="mono">{l.source}</td>
               <td className="small muted">{l.summary.split("\n").slice(1, 3).join(" · ")}</td>
               <td><span className="status">{LEAD_STATUS_LABEL[l.status]}</span></td>

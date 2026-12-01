@@ -174,7 +174,7 @@ export default function Page() {
             </div>
           </div>
           <div className="cx-form">
-            <LeadForm source="consultation" event="consultation_requested" submitLabel="Demander un premier entretien" messageLabel="Votre projet en quelques lignes (facultatif)" intro="Un conseiller BATY vous répond personnellement." />
+            <LeadForm full defaultSubject="Accompagnement BATY Advisory" source="consultation" event="consultation_requested" submitLabel="Demander un premier entretien" messageLabel="Votre projet en quelques lignes (facultatif)" intro="Un conseiller BATY vous répond personnellement." />
           </div>
         </div>
       </section>
