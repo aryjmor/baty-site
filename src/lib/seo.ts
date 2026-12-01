@@ -32,7 +32,7 @@ export const orgJsonLd = {
   geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lon },
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.legal.address)}`,
   image: site.url + "/images/baty/og-baty.jpg",
-  logo: site.url + "/favicon.svg",
+  logo: site.url + "/icon-512.png",
   contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: site.legal.email, availableLanguage: ["fr", "en"] },
   description: "Conseil immobilier indépendant côté acquéreur et intelligence résidentielle en Suisse romande : BATY évalue les lieux selon la qualité de vie qu'ils offrent — silence, lumière, nature, temps et confort.",
   areaServed: [{ "@type": "City", name: "Genève" }, { "@type": "AdministrativeArea", name: "Canton de Genève" }, { "@type": "AdministrativeArea", name: "Canton de Vaud" }],
