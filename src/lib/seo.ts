@@ -6,7 +6,7 @@ import { publishedLocales } from "@/i18n/config";
  * Per-page metadata: unique title/description, canonical, hreflang for every
  * *published* locale (+ x-default), Open Graph. Path is locale-prefixed, e.g. "/fr/methode".
  */
-export function pageMeta({ title, description, path, image = "/images/baty/og-baty.jpg", noindex = false }: { title: string; description: string; path: string; image?: string; noindex?: boolean }): Metadata {
+export function pageMeta({ title, description, path, image = "/images/baty/og-baty-geneve.jpg", noindex = false }: { title: string; description: string; path: string; image?: string; noindex?: boolean }): Metadata {
   const url = site.url + path;
   const languages: Record<string, string> = Object.fromEntries(publishedLocales.map((l) => [l === "fr" ? "fr-CH" : l, site.url + path.replace(/^\/fr/, "/" + l)]));
   languages["x-default"] = url;
@@ -31,7 +31,7 @@ export const orgJsonLd = {
   address: { "@type": "PostalAddress", streetAddress: site.legal.street, postalCode: site.legal.postalCode, addressLocality: site.legal.city, addressRegion: "GE", addressCountry: "CH" },
   geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lon },
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.legal.address)}`,
-  image: site.url + "/images/baty/og-baty.jpg",
+  image: site.url + "/images/baty/og-baty-geneve.jpg",
   logo: site.url + "/icon-512.png",
   contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: site.legal.email, availableLanguage: ["fr", "en"] },
   description: "Conseil immobilier indépendant côté acquéreur et intelligence résidentielle en Suisse romande : BATY évalue les lieux selon la qualité de vie qu'ils offrent — silence, lumière, nature, temps et confort.",
