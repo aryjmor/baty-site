@@ -11,8 +11,8 @@ import { Conversion } from "@/components/home/Conversion";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Chasseur immobilier indépendant à Genève — BATY",
-  description: "Chasseur immobilier indépendant à Genève : BATY recherche, analyse et sélectionne les biens adaptés à votre vie — bruit, lumière, nature, trajets.",
+  title: "Recherche immobilière intelligente à Genève — BATY",
+  description: "BATY croise données publiques suisses et conseil indépendant pour trouver, analyser et sélectionner à Genève les biens adaptés à votre vie.",
   path: "/fr",
 });
 
