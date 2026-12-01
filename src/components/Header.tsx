@@ -123,11 +123,7 @@ export function Header() {
             <span className="hd-ind" aria-hidden="true" style={{ transform: `translateX(${ind.x}px)`, width: ind.w, opacity: ind.on ? 1 : 0 }} />
           </nav>
 
-          <div className="hd-cell hd-lang" aria-label="Langue">
-            <span aria-current="true">FR</span>
-            <span aria-disabled="true" title="English version in preparation">EN</span>
-            <span aria-disabled="true" title="Deutsche Version in Vorbereitung">DE</span>
-          </div>
+          {/* Language switcher (FR / EN / DE) returns once the translations exist. */}
 
           <Link href={href("match")} className="hd-cta" tabIndex={onHero && !open ? -1 : undefined} aria-hidden={onHero && !open ? true : undefined}>
             <span className="hd-cta-l">Trouver mon lieu de vie <span className="arrow">→</span></span>
